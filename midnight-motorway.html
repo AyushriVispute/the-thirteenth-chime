@@ -2,210 +2,134 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Midnight Motorway: The Thirteenth Chime</title>
 <style>
-  :root {
-    --gold: #f4d38a;
-    --panel: #171d28;
-    --muted: #c2cad7;
-    --amber: #ffb15e;
-  }
-
   * { box-sizing: border-box; }
-
   body {
     margin: 0;
-    min-height: 100vh;
-    color: #f7f4ee;
-    font-family: Arial, sans-serif;
-    background: radial-gradient(ellipse at top, #3f4359, #151a25 60%, #090c12);
+    color: #f4f1e9;
+    background: #101521;
+    font: 16px Arial, sans-serif;
   }
-
   button, input, select { font: inherit; }
-
-  button {
-    border: 1px solid #647087;
+  button, select, input {
+    border: 1px solid #66738a;
     border-radius: 10px;
-    padding: 11px 15px;
-    color: white;
-    background: #293448;
+    padding: 11px 13px;
+  }
+  button {
+    color: #fff;
+    background: #29364c;
     font-weight: bold;
     cursor: pointer;
   }
-
   button:hover { filter: brightness(1.15); }
-
-  button.primary {
-    color: #251b12;
-    border-color: var(--amber);
-    background: var(--amber);
-  }
-
-  .screen {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 18px;
-  }
-
+  button.primary { background: #f2ad68; border-color: #f2ad68; color: #271b12; }
+  .screen { min-height: 100vh; display: grid; place-items: center; padding: 18px; }
   .card {
     width: min(100%, 760px);
-    padding: 25px;
-    border: 1px solid #394454;
-    border-radius: 20px;
-    background: #171d28f5;
-    box-shadow: 0 20px 70px #0008;
+    padding: 24px;
+    border: 1px solid #39465d;
+    border-radius: 18px;
+    background: #192130;
+    box-shadow: 0 20px 60px #0008;
   }
-
-  h1 {
-    margin: 0 0 8px;
-    color: var(--gold);
-    text-align: center;
-    font-size: clamp(1.8rem, 5vw, 3rem);
-  }
-
-  h2 { margin: 0 0 10px; color: var(--gold); font-size: 1.08rem; }
-  .lead { text-align: center; color: var(--muted); line-height: 1.6; }
-
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
+  h1 { color: #f5d68d; text-align: center; margin: 0 0 8px; }
+  h2 { color: #f5d68d; font-size: 1.05rem; margin: 0 0 9px; }
+  .lead, .small { color: #bdc6d4; line-height: 1.5; }
+  .lead { text-align: center; }
+  .small { font-size: .88rem; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   label { display: block; margin: 12px 0 6px; font-weight: bold; }
-
-  input, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #536076;
-    border-radius: 9px;
-    color: white;
-    background: #0f1520;
-  }
-
-  .info {
-    margin-top: 14px;
-    padding: 13px;
-    border: 1px solid #3b4658;
-    border-radius: 11px;
-    color: #e1e5ec;
-    background: #111722;
-    line-height: 1.55;
-  }
-
-  .small { color: var(--muted); font-size: .88rem; line-height: 1.5; }
-  .center { text-align: center; margin-top: 15px; }
+  input, select { width: 100%; color: white; background: #101722; }
+  .rules { margin-top: 14px; padding: 13px; border-radius: 10px; background: #101722; line-height: 1.55; }
+  .center { text-align: center; margin-top: 14px; }
 
   #gameScreen { display: none; min-height: 100vh; padding: 10px; }
-  .game-wrap { width: min(100%, 1150px); margin: auto; }
-
+  .wrap { width: min(100%, 1100px); margin: auto; }
   .topbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 12px;
-    border: 1px solid #394454;
-    border-radius: 12px;
-    background: #171d28;
-    margin-bottom: 9px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 9px 12px; margin-bottom: 9px;
+    border: 1px solid #39465d; border-radius: 12px; background: #192130;
   }
-
-  .topbar strong { color: var(--gold); }
-
-  .stats { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
-
-  .stat {
-    min-width: 80px;
-    padding: 7px;
-    border-radius: 8px;
-    color: var(--muted);
-    background: #0e1420;
-    text-align: center;
-    font-size: .8rem;
-  }
-
-  .stat b { display: block; margin-top: 3px; color: var(--gold); font-size: 1rem; }
+  .topbar strong { color: #f5d68d; }
+  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+  .stat { min-width: 78px; padding: 7px; border-radius: 8px; background: #101722; color: #bdc6d4; text-align: center; font-size: .8rem; }
+  .stat b { display: block; color: #f5d68d; margin-top: 3px; font-size: 1rem; }
 
   #gameFrame {
-    position: relative;
-    width: 100%;
-    height: min(66vh, 660px);
-    min-height: 390px;
-    overflow: hidden;
-    border: 2px solid #627087;
-    border-radius: 14px;
-    background: #111722;
-    box-shadow: 0 15px 45px #0008;
+    position: relative; width: 100%; height: min(67vh, 650px); min-height: 370px;
+    overflow: hidden; border: 2px solid #647187; border-radius: 14px;
+    background: #151d2a; box-shadow: 0 15px 40px #0008;
   }
+  #gameCanvas { width: 100%; height: 100%; display: block; }
 
-  #gameCanvas { display: block; width: 100%; height: 100%; }
-
-  #overlay {
-    position: absolute;
-    inset: 12px 12px auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
+  /* Cockpit is a visible foreground overlay */
+  .dashboard {
+    position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
+    height: 24%; pointer-events: none;
+    background: linear-gradient(180deg, #17191d00 0%, #24262b 25%, #080a0d 100%);
+    clip-path: polygon(0 28%, 17% 0, 83% 0, 100% 28%, 100% 100%, 0 100%);
+    border-top: 3px solid #70747a;
+  }
+  .dash-edge {
+    position: absolute; left: 15%; right: 15%; top: 76%; height: 5px;
+    border-radius: 50%; background: #777b80; box-shadow: 0 3px 12px #000;
+  }
+  .cluster {
+    position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%);
+    width: 150px; height: 38px; border: 3px solid #545b65; border-radius: 50% 50% 8px 8px;
+    display: grid; place-items: center; color: #ffd987; background: #0c1015;
+    font-size: 12px; font-weight: bold;
+  }
+  .wheel {
+    --turn: 0deg;
+    position: absolute; z-index: 3; left: 50%; bottom: -34px;
+    width: clamp(150px, 24vw, 205px); aspect-ratio: 1;
+    transform: translateX(-50%) rotate(var(--turn));
+    border: 16px solid #101215; border-radius: 50%;
+    box-shadow: inset 0 0 0 3px #64696f, 0 7px 18px #000b;
+    transition: transform .16s ease-out;
     pointer-events: none;
-    text-shadow: 0 2px 4px #000;
-    font-weight: bold;
+  }
+  .wheel-spoke {
+    position: absolute; left: 50%; top: 2%; width: 16px; height: 59%;
+    transform: translateX(-50%); border-radius: 10px;
+    background: linear-gradient(90deg, #272b30, #82868b, #272b30);
+  }
+  .wheel-spoke.left, .wheel-spoke.right {
+    top: 43%; width: 58%; height: 14%;
+    transform-origin: center; border-radius: 8px;
+  }
+  .wheel-spoke.left { left: 21%; transform: rotate(-32deg); }
+  .wheel-spoke.right { left: 79%; transform: rotate(32deg); }
+  .wheel-hub {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 38%; aspect-ratio: 1; display: grid; place-items: center;
+    border: 3px solid #777c83; border-radius: 50%; color: #f5d68d;
+    background: radial-gradient(circle, #3c4148, #111316); font-size: 12px; font-weight: bold;
   }
 
-  #signal { color: #ffe29b; }
   #message {
-    position: absolute;
-    left: 50%;
-    top: 42%;
-    transform: translate(-50%, -50%);
-    width: min(90%, 520px);
-    padding: 16px;
-    border: 1px solid #8290a6;
-    border-radius: 14px;
-    color: #fff4d1;
-    background: #090d15dd;
-    text-align: center;
-    line-height: 1.5;
-    display: none;
+    display: none; position: absolute; z-index: 5; left: 50%; top: 40%;
+    transform: translate(-50%, -50%); width: min(90%, 520px);
+    padding: 16px; border: 1px solid #9aabc3; border-radius: 13px;
+    color: #fff2c9; background: #080c14eF; text-align: center; line-height: 1.5;
   }
-
-  .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 9px 0; }
-  .controls button { min-width: 102px; }
-
-  .bottom-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 9px;
-  }
-
-  .panel {
-    padding: 12px;
-    border: 1px solid #394454;
-    border-radius: 11px;
-    background: #171d28;
-  }
-
-  #story {
-    min-height: 58px;
-    padding: 10px;
-    border-radius: 8px;
-    color: #e7e2d8;
-    background: #0e1420;
-    line-height: 1.5;
-  }
-
+  .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 9px 0; }
+  .controls button { min-width: 100px; }
+  .lower { display: grid; grid-template-columns: 1.2fr 1fr; gap: 9px; }
+  .panel { padding: 12px; border: 1px solid #39465d; border-radius: 11px; background: #192130; }
+  #story, #questionText { padding: 10px; border-radius: 8px; line-height: 1.5; background: #101722; white-space: pre-wrap; }
   #questionBox { display: none; }
   #answers { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-  #answers button { flex: 1 1 125px; }
-  #clueList { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.55; }
-
+  #answers button { flex: 1 1 130px; }
+  #evidence { margin: 0; padding-left: 20px; color: #bdc6d4; line-height: 1.5; }
   @media (max-width: 720px) {
-    .grid, .bottom-grid { grid-template-columns: 1fr; }
-    #gameFrame { height: 58vh; min-height: 350px; }
-    .card { padding: 18px; }
+    .fields, .lower { grid-template-columns: 1fr; }
+    #gameFrame { height: 58vh; min-height: 340px; }
+    .wheel { bottom: -38px; }
   }
 </style>
 </head>
@@ -215,9 +139,9 @@
   <div class="card">
     <h1>Midnight Motorway</h1>
     <p class="lead"><strong>The Road to the Thirteenth Chime</strong><br>
-      Drive through a 3D night world, search for clues, and uncover what waits at Bellweather Tower.</p>
+      Drive through a 3D night world, follow strange clues, and find out what waits at Bellweather Tower.</p>
 
-    <div class="grid">
+    <div class="fields">
       <div>
         <label for="playerName">Driver username</label>
         <input id="playerName" maxlength="24" placeholder="Choose a name">
@@ -229,16 +153,12 @@
       <div>
         <label for="carChoice">Choose a car</label>
         <select id="carChoice">
-          <option value="Mercedes">Mercedes Starliner — balanced</option>
-          <option value="BMW">BMW Nightbolt — quick steering</option>
-          <option value="Porsche">Porsche Comet — agile</option>
-          <option value="Beetle">Beetle Moonbug — nimble</option>
-          <option value="McLaren">McLaren Shadow — fast</option>
-          <option value="Rally">Rally Fox — steady</option>
+          <option>Mercedes</option><option>BMW</option><option>Porsche</option>
+          <option>Beetle</option><option>McLaren</option><option>Rally</option>
         </select>
       </div>
       <div>
-        <label for="startLevel">Choose starting level</label>
+        <label for="startLevel">Starting level</label>
         <select id="startLevel">
           <option value="1">Level 1 — Bellweather Road</option>
           <option value="2">Level 2 — The Old Tunnel</option>
@@ -247,25 +167,23 @@
       </div>
     </div>
 
-    <div class="info">
-      <strong>Rules:</strong> steer between lanes, avoid traffic, and collect glowing
-      clues. At each checkpoint, answer the radio question to unlock the next level.
-      Collect three clues and reach the tower to discover the 13th chime.
+    <div class="rules">
+      <strong>Rules:</strong> steer between three lanes, avoid traffic, and collect
+      glowing clues. At checkpoints, answer the radio question to continue. Collect
+      at least three clues and reach the tower to uncover the 13th chime.
     </div>
-
-    <div class="info">
-      <strong>Controls:</strong> ← / → or A / D to steer; ↓ or Space to brake.
-      Use the on-screen buttons on a phone. Your username, ID, clues, and best
-      distance are saved only in this browser—this is a game profile, not secure login.
+    <div class="rules">
+      <strong>Controls:</strong> ← / → or A / D to steer; hold ↓ or Space to brake.
+      On a phone, use the on-screen buttons. Username, ID, clues, and best distance
+      are saved only in this browser. This is a game profile, not secure login.
     </div>
-
-    <p class="small">Three.js loads from a public CDN, so the game requires internet access. This is a stylized 3D game, not a realistic car simulator.</p>
+    <p class="small">Three.js loads from a public CDN, so an internet connection is required. The 3D art is stylized, not a realistic car simulator.</p>
     <div class="center"><button id="loginButton" class="primary">Enter the motorway</button></div>
   </div>
 </section>
 
 <section id="gameScreen">
-  <div class="game-wrap">
+  <div class="wrap">
     <header class="topbar">
       <div>Driver <strong id="driverLabel"></strong> · ID <strong id="idLabel"></strong></div>
       <div class="stats">
@@ -279,8 +197,15 @@
 
     <div id="gameFrame">
       <canvas id="gameCanvas"></canvas>
-      <div id="overlay"><span id="roadName">BELLWEATHER ROAD</span><span id="signal">SIGNAL: WEAK</span></div>
       <div id="message"></div>
+      <div class="dashboard">
+        <div class="dash-edge"></div>
+        <div class="cluster" id="speedGauge">SPEED 0 km/h</div>
+      </div>
+      <div class="wheel" id="wheel" aria-hidden="true">
+        <div class="wheel-spoke"></div><div class="wheel-spoke left"></div><div class="wheel-spoke right"></div>
+        <div class="wheel-hub">MM</div>
+      </div>
     </div>
 
     <div class="controls">
@@ -290,22 +215,21 @@
       <button id="brakeButton">Hold to brake</button>
     </div>
 
-    <div class="bottom-grid">
+    <div class="lower">
       <section class="panel">
         <h2>Radio dispatch</h2>
-        <div id="story">Start the engine when you’re ready to follow the strange signal.</div>
+        <div id="story">Start the engine when you’re ready to follow the signal.</div>
+      </section>
+      <section class="panel">
+        <h2>Evidence</h2>
+        <ol id="evidence"></ol>
       </section>
       <section class="panel" id="questionBox">
         <h2 id="questionTitle">Checkpoint</h2>
         <div id="questionText"></div>
         <div id="answers"></div>
       </section>
-      <section class="panel">
-        <h2>Evidence</h2>
-        <ol id="clueList"></ol>
-      </section>
     </div>
-    <p class="small center">Stylized original car and cockpit shapes; no official brand models or logos.</p>
   </div>
 </section>
 
@@ -313,588 +237,469 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 const $ = s => document.querySelector(s);
-const loginScreen = $("#loginScreen");
-const gameScreen = $("#gameScreen");
-const frame = $("#gameFrame");
 const canvas = $("#gameCanvas");
+const frame = $("#gameFrame");
 const story = $("#story");
-const message = $("#message");
 const questionBox = $("#questionBox");
-const answerBox = $("#answers");
+const answersBox = $("#answers");
+const wheel = $("#wheel");
 
-let renderer, scene, camera, carGroup, steeringWheel;
-let roadLines = [], roadPosts = [], traffic = [], clueObjects = [];
-let player = { name: "", id: "", car: "Mercedes" };
-let lane = 1, targetX = 0, distance = 0, level = 1;
-let running = false, braking = false, lastTime = 0;
-let trafficClock = 0, clueClock = 0;
-let found = loadClues(), asked = [];
-let best = Number(localStorage.getItem("mm3dBest") || 0);
-let speed = 0;
-let animationId = null;
-const lanePositions = [-3.25, 0, 3.25];
-const carPaints = {
-  Mercedes: 0xc7d5e0, BMW: 0x5689d3, Porsche: 0xe3c65f,
-  Beetle: 0xec8b66, McLaren: 0xf27645, Rally: 0x6db77c
-};
+let scene, camera, renderer;
+let roadDashes = [], roadsidePosts = [], objects = [];
+let driver = { name: "", id: "", car: "" };
+let lane = 1, distance = 0, level = 1, speed = 0;
+let running = false, braking = false, lastTime = 0, trafficTimer = 0, clueTimer = 0;
+let questionIndex = 0, best = Number(localStorage.getItem("mmBestFixed") || 0);
+let found = loadClues();
+let raf = 0;
+
+const lanes = [-3.2, 0, 3.2];
 const clueNames = [
-  "Platform 13 ticket",
-  "Tower crossed off the map",
+  "Ticket stamped PLATFORM 13",
+  "Map with the tower crossed out",
   "Silver key marked V",
   "Recording: “The treasure is not gold”",
-  "Photograph of someone inside the clock"
+  "Photo of someone inside the clock"
 ];
-const clueTexts = [
+const clueLines = [
   "The ticket is damp, though no rain has fallen. Its destination: PLATFORM 13.",
-  "The map shows no road to the tower. Someone drew the route on the back.",
-  "The key is warm. The letter V is scratched into it from the inside.",
+  "The map shows no road to the tower. Someone drew a route on the back.",
+  "The silver key is warm. The letter V is scratched into it from the inside.",
   "The recording whispers: “If the thirteenth chime rings, do not look at the clock.”",
-  "The photograph shows a person inside the clock holding a sign: “You are early.”"
+  "The photo shows a person inside the clock holding a sign: “You are early.”"
 ];
 
 function loadClues() {
   try {
-    const data = JSON.parse(localStorage.getItem("mm3dClues") || "[]");
-    return Array.isArray(data) ? data.filter(i => Number.isInteger(i) && i >= 0 && i < 5) : [];
+    const x = JSON.parse(localStorage.getItem("mmEvidenceFixed") || "[]");
+    return Array.isArray(x) ? x.filter(n => Number.isInteger(n) && n >= 0 && n < 5) : [];
   } catch { return []; }
 }
 
-function updateLabels() {
-  $("#levelLabel").textContent = level;
-  $("#distanceLabel").textContent = `${Math.floor(distance)} m`;
-  $("#clueLabel").textContent = `${found.length} / 5`;
-  $("#bestLabel").textContent = `${best} m`;
-  $("#driverLabel").textContent = player.name;
-  $("#idLabel").textContent = player.id;
-  $("#roadName").textContent = level === 1 ? "BELLWEATHER ROAD" : level === 2 ? "THE OLD TUNNEL" : "CLOCK TOWER APPROACH";
-  $("#signal").textContent = found.length >= 3 ? "SIGNAL: STRONG" : "SIGNAL: WEAK";
-  $("#clueList").replaceChildren();
-  clueNames.forEach((name, i) => {
-    const li = document.createElement("li");
-    li.textContent = found.includes(i) ? "🔎 " + name : "🔒 Evidence undiscovered";
-    $("#clueList").appendChild(li);
-  });
-}
-
-function makeMaterial(color, roughness = .75, metalness = 0) {
+function mat(color, roughness = .8, metalness = 0) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness });
 }
 
-function box(parent, width, height, depth, color, x, y, z, materialOptions = {}) {
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(width, height, depth),
-    makeMaterial(color, materialOptions.roughness ?? .7, materialOptions.metalness ?? 0)
-  );
-  mesh.position.set(x, y, z);
-  parent.add(mesh);
-  return mesh;
-}
-
-function buildCar() {
-  carGroup = new THREE.Group();
-
-  const paint = carPaints[player.car] || carPaints.Mercedes;
-  box(carGroup, 2.05, .5, 4.25, paint, 0, .72, 0, { metalness: .35, roughness: .35 });
-  box(carGroup, 1.55, .72, 2.05, 0x252d38, 0, 1.25, -.25, { metalness: .12 });
-  box(carGroup, 1.83, .18, 1.25, paint, 0, 1.65, -.25, { metalness: .25 });
-  box(carGroup, 1.98, .12, .65, paint, 0, .96, -2.05);
-  box(carGroup, 2.0, .13, .58, paint, 0, .96, 2.05);
-
-  const glass = makeMaterial(0x6d9cb4, .23, .2);
-  const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.52, .57, .08), glass);
-  windshield.position.set(0, 1.43, -1.25);
-  windshield.rotation.x = -.22;
-  carGroup.add(windshield);
-
-  const wheelMat = makeMaterial(0x101216, .85);
-  for (const x of [-1.05, 1.05]) {
-    for (const z of [-1.35, 1.35]) {
-      const tire = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .24, 20), wheelMat);
-      tire.rotation.z = Math.PI / 2;
-      tire.position.set(x, .42, z);
-      carGroup.add(tire);
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .26, 16), makeMaterial(0x9ca5b2, .35, .7));
-      hub.rotation.z = Math.PI / 2;
-      hub.position.set(x * 1.01, .42, z);
-      carGroup.add(hub);
-    }
-  }
-
-  const lampMat = new THREE.MeshBasicMaterial({ color: 0xffedb2 });
-  for (const x of [-.68, .68]) {
-    const lamp = new THREE.Mesh(new THREE.BoxGeometry(.38, .14, .08), lampMat);
-    lamp.position.set(x, .83, -2.17);
-    carGroup.add(lamp);
-  }
-
-  carGroup.position.set(0, -.62, 4.5);
-  scene.add(carGroup);
-}
-
-function buildCockpit() {
-  // Dashboard across lower camera view
-  box(scene, 12, 1.3, 2.5, 0x181a1f, 0, -3.25, 1.2);
-  box(scene, 12, .12, 2.5, 0x3c4149, 0, -2.62, 1.0);
-  box(scene, 2.7, .75, .18, 0x090d12, 0, -2.78, -.05);
-
-  const display = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.7, .34),
-    new THREE.MeshBasicMaterial({ color: 0xffc968 })
-  );
-  display.position.set(0, -2.76, -.145);
-  scene.add(display);
-
-  // Steering wheel ring and spokes, in front of player
-  steeringWheel = new THREE.Group();
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(1.08, .13, 12, 48),
-    makeMaterial(0x111316, .28, .45)
-  );
-  steeringWheel.add(ring);
-
-  const hub = new THREE.Mesh(
-    new THREE.CylinderGeometry(.34, .34, .18, 24),
-    makeMaterial(0x30363d, .3, .5)
-  );
-  hub.rotation.x = Math.PI / 2;
-  steeringWheel.add(hub);
-
-  for (const angle of [0, 2.1, 4.18]) {
-    const spoke = new THREE.Mesh(
-      new THREE.BoxGeometry(.13, .95, .14),
-      makeMaterial(0x626971, .3, .5)
-    );
-    spoke.rotation.z = angle;
-    spoke.position.set(Math.sin(angle) * .45, Math.cos(angle) * .45, 0);
-    steeringWheel.add(spoke);
-  }
-
-  steeringWheel.position.set(0, -3.24, -1.25);
-  steeringWheel.scale.set(1.03, 1.03, 1.03);
-  scene.add(steeringWheel);
-
-  // Side mirror housings
-  for (const side of [-1, 1]) {
-    const mirror = box(scene, .9, .42, .35, 0x20262e, side * 5.2, -1.1, -4.0, { metalness: .3 });
-    mirror.rotation.z = side * -.08;
-    box(scene, .73, .24, .08, 0x83a4b1, side * 5.2, -1.06, -4.19, { metalness: .3 });
-  }
-}
-
-function addRoadside() {
-  // Long road under the camera; repeated markings move toward the player.
-  const asphalt = new THREE.Mesh(
-    new THREE.PlaneGeometry(12, 180),
-    makeMaterial(0x30353d, .96)
-  );
-  asphalt.rotation.x = -Math.PI / 2;
-  asphalt.position.set(0, -1.75, -75);
-  scene.add(asphalt);
-
-  for (const x of [-2.15, 2.15]) {
-    const line = new THREE.Group();
-    for (let z = 0; z < 180; z += 9) {
-      const dash = new THREE.Mesh(
-        new THREE.BoxGeometry(.1, .03, 4.4),
-        makeMaterial(0xe6e2d8, .6)
-      );
-      dash.position.set(x, -1.72, -z);
-      line.add(dash);
-      roadLines.push(dash);
-    }
-    scene.add(line);
-  }
-
-  // Edge reflectors and roadside posts
-  for (let i = 0; i < 36; i++) {
-    for (const side of [-1, 1]) {
-      const post = new THREE.Group();
-      const pole = new THREE.Mesh(
-        new THREE.BoxGeometry(.16, 1.15, .16),
-        makeMaterial(0xd9d2c0, .65)
-      );
-      pole.position.y = -.95;
-      post.add(pole);
-      const reflector = new THREE.Mesh(
-        new THREE.BoxGeometry(.2, .22, .08),
-        new THREE.MeshBasicMaterial({ color: side < 0 ? 0xffcf70 : 0xddeaff })
-      );
-      reflector.position.set(0, -.65, -.08);
-      post.add(reflector);
-      post.position.set(side * 6.25, 0, -i * 6);
-      scene.add(post);
-      roadPosts.push(post);
-    }
-  }
-
-  // Hills and distant tower silhouette
-  for (let i = 0; i < 14; i++) {
-    const hill = new THREE.Mesh(
-      new THREE.ConeGeometry(8 + (i % 4) * 2, 10 + (i % 5) * 2, 5),
-      makeMaterial(i % 2 ? 0x1e2632 : 0x252b39)
-    );
-    hill.position.set(-48 + i * 7.5, 1.7, -95 - (i % 3) * 10);
-    scene.add(hill);
-  }
-
-  const tower = new THREE.Group();
-  box(tower, 7, 19, 6, 0x171a24, 0, 8, 0);
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(5.5, 7, 4), makeMaterial(0x292534));
-  roof.position.y = 21;
-  roof.rotation.y = Math.PI / 4;
-  tower.add(roof);
-  const clockFace = new THREE.Mesh(
-    new THREE.CircleGeometry(1.3, 32),
-    new THREE.MeshBasicMaterial({ color: 0xf2d58a })
-  );
-  clockFace.position.set(0, 11, 3.08);
-  tower.add(clockFace);
-  tower.position.set(0, -1, -140);
-  scene.add(tower);
-}
-
-function createTraffic() {
-  const car = new THREE.Group();
-  const palette = [0x668fc2, 0xb477a7, 0x6eaa7b, 0xc38960];
-  const color = palette[Math.floor(Math.random() * palette.length)];
-  box(car, 1.55, .45, 2.8, color, 0, 0, 0, { metalness: .18 });
-  box(car, 1.1, .5, 1.2, 0x91b6c7, 0, .46, -.1);
-  for (const x of [-.8, .8]) {
-    for (const z of [-.85, .85]) {
-      const tire = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, .18, 14), makeMaterial(0x111216));
-      tire.rotation.z = Math.PI / 2;
-      tire.position.set(x, -.05, z);
-      car.add(tire);
-    }
-  }
-  car.position.set(lanePositions[Math.floor(Math.random() * 3)], -1.25, -100);
-  scene.add(car);
-  traffic.push({ mesh: car, kind: "car" });
-}
-
-function createClue() {
-  const group = new THREE.Group();
-  const orb = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(.65, 1),
-    new THREE.MeshStandardMaterial({
-      color: 0xf5d783, emissive: 0x99712c, emissiveIntensity: 1.1,
-      metalness: .25, roughness: .25
-    })
-  );
-  group.add(orb);
-
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(.95, .06, 8, 24),
-    new THREE.MeshBasicMaterial({ color: 0xffe9a7 })
-  );
-  group.add(ring);
-  group.position.set(lanePositions[Math.floor(Math.random() * 3)], -.3, -100);
-  scene.add(group);
-  clueObjects.push(group);
-  traffic.push({ mesh: group, kind: "clue" });
+function addBox(parent, w, h, d, color, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
+  m.position.set(x, y, z);
+  parent.add(m);
+  return m;
 }
 
 function init3D() {
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x20293a);
-  scene.fog = new THREE.Fog(0x20293a, 35, 190);
+  scene.background = new THREE.Color(0x111827);
+  scene.fog = new THREE.Fog(0x111827, 45, 190);
 
-  camera = new THREE.PerspectiveCamera(72, 1, .1, 250);
-  camera.position.set(0, 1.25, 8.5);
-  camera.rotation.x = -.035;
+  camera = new THREE.PerspectiveCamera(68, 1, .1, 260);
+  camera.position.set(0, 1.25, 8);
+  camera.lookAt(0, .15, -30);
 
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
 
-  scene.add(new THREE.HemisphereLight(0xbac9ed, 0x25202a, 2.1));
-
-  const moon = new THREE.DirectionalLight(0xffe9c4, 2.2);
-  moon.position.set(-10, 18, -20);
+  scene.add(new THREE.HemisphereLight(0xbccbea, 0x29202a, 2));
+  const moon = new THREE.DirectionalLight(0xffe8c1, 2);
+  moon.position.set(-12, 22, -20);
   moon.castShadow = true;
   scene.add(moon);
 
-  const headlight = new THREE.SpotLight(0xffefbd, 85, 90, Math.PI / 5, .5, 1.3);
-  headlight.position.set(0, -.35, 4);
-  headlight.target.position.set(0, -1.2, -35);
+  const headlight = new THREE.SpotLight(0xffedbd, 65, 100, Math.PI / 6, .55, 1.2);
+  headlight.position.set(0, .4, 6.5);
+  headlight.target.position.set(0, -1, -30);
   scene.add(headlight, headlight.target);
 
-  addRoadside();
-  buildCar();
-  buildCockpit();
-  resizeRenderer();
-  window.addEventListener("resize", resizeRenderer);
-  drawScene();
+  buildRoad();
+  buildScenery();
+  resize();
+  window.addEventListener("resize", resize);
 }
 
-function resizeRenderer() {
-  if (!renderer || !camera) return;
-  const width = frame.clientWidth;
-  const height = frame.clientHeight;
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-  drawScene();
-}
+function buildRoad() {
+  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(11, 230), mat(0x333840, .98));
+  asphalt.rotation.x = -Math.PI / 2;
+  asphalt.position.set(0, -1.15, -105);
+  scene.add(asphalt);
 
-function drawScene() {
-  if (renderer && scene && camera) renderer.render(scene, camera);
-}
+  for (const x of [-1.83, 1.83]) {
+    for (let z = -220; z < 8; z += 10) {
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(.11, .025, 4.7), mat(0xe4e2da));
+      dash.position.set(x, -1.12, z);
+      scene.add(dash);
+      roadDashes.push(dash);
+    }
+  }
 
-function setStory(text, speak = true) {
-  story.textContent = text;
-  if (speak && "speechSynthesis" in window) {
-    speechSynthesis.cancel();
-    speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  for (let i = 0; i < 40; i++) {
+    for (const side of [-1, 1]) {
+      const post = new THREE.Group();
+      addBox(post, .16, 1.2, .16, 0xc4c4bf, 0, -.55, 0);
+      const reflector = new THREE.Mesh(
+        new THREE.BoxGeometry(.2, .18, .05),
+        new THREE.MeshBasicMaterial({ color: side < 0 ? 0xff5555 : 0xffe39a })
+      );
+      reflector.position.set(0, -.42, -.1);
+      post.add(reflector);
+      post.position.set(side * 5.85, 0, -i * 6);
+      scene.add(post);
+      roadsidePosts.push(post);
+    }
   }
 }
 
-function collectClue() {
-  const i = clueNames.findIndex((_, index) => !found.includes(index));
-  if (i < 0) return;
-  found.push(i);
-  localStorage.setItem("mm3dClues", JSON.stringify(found));
-  updateLabels();
-  setStory("Evidence collected. " + clueTexts[i]);
+function buildScenery() {
+  // Low dark hills on both sides
+  for (let i = 0; i < 24; i++) {
+    const hill = new THREE.Mesh(
+      new THREE.ConeGeometry(7 + (i % 4) * 2, 9 + (i % 5) * 2, 5),
+      mat(i % 2 ? 0x202a39 : 0x293044)
+    );
+    hill.position.set(-48 + (i * 4.2), 1.7, -80 - (i % 4) * 13);
+    scene.add(hill);
+  }
+
+  // Distant tower silhouette, never placed in front of the player
+  const tower = new THREE.Group();
+  addBox(tower, 8, 20, 7, 0x171923, 0, 8, 0);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(6, 7, 4), mat(0x272634));
+  roof.position.y = 21.5;
+  roof.rotation.y = Math.PI / 4;
+  tower.add(roof);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(1.2, 32), new THREE.MeshBasicMaterial({ color: 0xf2d58a }));
+  face.position.set(0, 12, 3.56);
+  tower.add(face);
+  tower.position.set(0, -1, -170);
+  scene.add(tower);
 }
+
+function resize() {
+  if (!renderer) return;
+  const w = frame.clientWidth, h = frame.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  render();
+}
+
+function render() {
+  if (renderer && scene && camera) renderer.render(scene, camera);
+}
+
+function updateHud() {
+  $("#levelLabel").textContent = level;
+  $("#distanceLabel").textContent = `${Math.floor(distance)} m`;
+  $("#clueLabel").textContent = `${found.length} / 5`;
+  $("#bestLabel").textContent = `${best} m`;
+  $("#speedGauge").textContent = `SPEED ${Math.floor(speed)} km/h`;
+  $("#roadName").textContent = level === 1 ? "BELLWEATHER ROAD" : level === 2 ? "THE OLD TUNNEL" : "CLOCK TOWER APPROACH";
+  $("#evidence").replaceChildren();
+  clueNames.forEach((name, i) => {
+    const li = document.createElement("li");
+    li.textContent = found.includes(i) ? "🔎 " + name : "🔒 Evidence not found";
+    $("#evidence").appendChild(li);
+  });
+}
+
+function say(text) {
+  story.textContent = text;
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = .95;
+    speechSynthesis.speak(u);
+  }
+}
+
+function spawnCar() {
+  const group = new THREE.Group();
+  const colors = [0x5f92c5, 0xb373a5, 0x73a87a, 0xc2845c];
+  addBox(group, 1.45, .48, 2.8, colors[Math.floor(Math.random() * colors.length)], 0, 0, 0);
+  addBox(group, 1.05, .52, 1.2, 0x87adbf, 0, .43, -.15);
+  for (const x of [-.78, .78]) {
+    for (const z of [-.85, .85]) {
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, .2, 14), mat(0x111216));
+      tire.rotation.z = Math.PI / 2;
+      tire.position.set(x, -.05, z);
+      group.add(tire);
+    }
+  }
+  const i = Math.floor(Math.random() * 3);
+  group.position.set(lanes[i], -.72, -105);
+  scene.add(group);
+  objects.push({ mesh: group, lane: i, kind: "car" });
+}
+
+function spawnClue() {
+  const group = new THREE.Group();
+  const orb = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(.65, 1),
+    new THREE.MeshStandardMaterial({ color: 0xf5d783, emissive: 0x99712c, emissiveIntensity: 1.2, metalness: .2 })
+  );
+  group.add(orb);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.95, .07, 8, 24), new THREE.MeshBasicMaterial({ color: 0xffe9a7 }));
+  group.add(ring);
+  const i = Math.floor(Math.random() * 3);
+  group.position.set(lanes[i], -.1, -105);
+  scene.add(group);
+  objects.push({ mesh: group, lane: i, kind: "clue" });
+}
+
+function collectClue() {
+  const index = clueNames.findIndex((_, i) => !found.includes(i));
+  if (index < 0) return;
+  found.push(index);
+  localStorage.setItem("mmEvidenceFixed", JSON.stringify(found));
+  updateHud();
+  say("Clue collected. " + clueLines[index]);
+}
+
+const questions = [
+  {
+    title: "Checkpoint 1 · The radio asks",
+    prompt: "At 12:13 the clock stopped. What should you trust: the map, the sound, or the sender?",
+    options: [
+      ["Trust the map", "The map shifts while you watch. A route appears through the old tunnel."],
+      ["Trust the sound", "A thirteenth echo comes from beneath the road."],
+      ["Trust nobody yet", "The radio says: “Find three things that do not belong.”"]
+    ]
+  },
+  {
+    title: "Checkpoint 2 · The tunnel fork",
+    prompt: "One tunnel says PLATFORM 13. The other says HOME. Which sign might be lying?",
+    options: [
+      ["Take Platform 13", "The tunnel lights flash thirteen times. A silver key glints ahead."],
+      ["Take the Home tunnel", "The sign turns around as you pass. Its back points toward the tower."],
+      ["Inspect both signs", "Both signs bear the same tiny V. Someone expects you to choose."]
+    ]
+  },
+  {
+    title: "Checkpoint 3 · The last question",
+    prompt: "The tower is near. The radio asks: “The treasure is not gold. What is worth more than finding it?”",
+    options: [
+      ["The truth", "The tower gate unlocks. The clock begins to open."],
+      ["The people who helped", "You remember every clue and voice. A hidden entrance appears."],
+      ["The choice to keep searching", "The road loops once, revealing a door beneath the clock."]
+    ]
+  }
+];
 
 function showQuestion(index) {
   running = false;
   $("#startButton").disabled = false;
   $("#startButton").textContent = "Continue drive";
-  questionBox.style.display = "block";
-
-  const data = [
-    {
-      title: "Checkpoint 1 · The radio asks",
-      prompt: "At 12:13 the clock stopped. What should you trust: the map, the sound, or the sender?",
-      answers: [
-        ["Trust the map", "The road on the map shifts while you watch. A route appears through the old tunnel.", 2],
-        ["Trust the sound", "You hear a thirteenth echo beneath the motorway. The sound seems to point forward.", 2],
-        ["Trust nobody yet", "A careful detective waits for evidence. The radio says: “Find three things that do not belong.”", 2]
-      ]
-    },
-    {
-      title: "Checkpoint 2 · The tunnel fork",
-      prompt: "One tunnel says PLATFORM 13. The other says HOME. The radio whispers: “Which sign is lying?”",
-      answers: [
-        ["Take Platform 13", "The lights flash thirteen times. A silver key glints ahead.", 3],
-        ["Take the Home tunnel", "The sign turns around as you pass. Its back points toward the clock tower.", 3],
-        ["Stop and inspect both signs", "Both signs bear the same tiny V. Someone wants you to take either road.", 3]
-      ]
-    },
-    {
-      title: "Checkpoint 3 · The last question",
-      prompt: "The tower is near. The radio asks: “The treasure is not gold. What is worth more than finding it?”",
-      answers: [
-        ["The truth", "The tower gate unlocks. The clock begins to open.", 4],
-        ["The people who helped", "You remember every clue and voice. A hidden entrance appears.", 4],
-        ["The choice to keep searching", "The road loops once, revealing a door beneath the clock.", 4]
-      ]
-    }
-  ];
-
-  const q = data[index];
+  $("#questionBox").style.display = "block";
+  const q = questions[index];
   $("#questionTitle").textContent = q.title;
   $("#questionText").textContent = q.prompt;
-  answerBox.replaceChildren();
+  answersBox.replaceChildren();
 
-  q.answers.forEach(([label, reply, nextLevel]) => {
-    const button = document.createElement("button");
-    button.textContent = label;
-    button.addEventListener("click", () => {
-      asked[index] = true;
-      level = nextLevel;
-      questionBox.style.display = "none";
-      updateLabels();
-      setStory(reply);
+  q.options.forEach(([label, reply]) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.addEventListener("click", () => {
+      questionIndex++;
+      level = index + 2;
+      $("#questionBox").style.display = "none";
+      say(reply);
       $("#startButton").textContent = "Continue to Level " + level;
-      drawScene();
+      updateHud();
+      render();
     });
-    answerBox.appendChild(button);
+    answersBox.appendChild(b);
   });
 }
 
-function finishGame(text) {
+function endDrive(text) {
   running = false;
+  braking = false;
   $("#startButton").disabled = false;
   $("#startButton").textContent = "Drive again";
   best = Math.max(best, Math.floor(distance));
-  localStorage.setItem("mm3dBest", best);
-  updateLabels();
-  message.textContent = text + ` Distance: ${Math.floor(distance)} m. Clues: ${found.length}/5.`;
-  message.style.display = "block";
-  setStory(text);
+  localStorage.setItem("mmBestFixed", String(best));
+  updateHud();
+  $("#message").textContent = `${text} Distance: ${Math.floor(distance)} m. Clues: ${found.length}/5.`;
+  $("#message").style.display = "block";
+  say(text);
+  render();
 }
 
 function startDrive() {
   if (running) return;
-  message.style.display = "none";
+
+  if (distance >= 1300) {
+    distance = 0;
+    questionIndex = 0;
+    level = Number($("#startLevel").value);
+    objects.forEach(o => scene.remove(o.mesh));
+    objects = [];
+  }
+
+  $("#message").style.display = "none";
+  $("#questionBox").style.display = "none";
   running = true;
   lastTime = 0;
-  trafficClock = 0;
-  clueClock = 0;
+  trafficTimer = 0;
+  clueTimer = 0;
   $("#startButton").disabled = true;
   $("#startButton").textContent = "Driving…";
-  setStory(`Engine on, ${player.name}. The ${player.car} follows a signal that should not exist. Watch the road and listen for the chime.`);
-  animationId = requestAnimationFrame(loop);
+  say(`Engine on, ${driver.name}. The ${driver.car} follows a signal that should not exist. Keep the road clear and listen for the chime.`);
+  raf = requestAnimationFrame(loop);
 }
 
-function loop(time) {
+function loop(now) {
   if (!running) return;
-  const dt = Math.min(time - (lastTime || time), 40);
-  lastTime = time;
+  const dt = Math.min(lastTime ? now - lastTime : 16, 40);
+  lastTime = now;
 
-  const worldSpeed = (braking ? 13 : 25 + level * 3 + Math.min(distance / 150, 20)) * dt / 1000;
-  speed = braking ? 45 : Math.min(160, 85 + level * 15 + distance / 12);
+  const move = (braking ? 10 : 23 + level * 3 + Math.min(distance / 120, 18)) * dt / 1000;
   distance += dt * (braking ? .035 : .075);
-  roadMotion += worldSpeed;
+  trafficTimer += dt;
+  clueTimer += dt;
 
-  // Move road dashes and edge posts toward the cockpit, recycle at distance
-  for (const dash of roadLines) {
-    dash.position.z += worldSpeed * 2;
-    if (dash.position.z > 9) dash.position.z -= 180;
+  for (const dash of roadDashes) {
+    dash.position.z += move * 1.7;
+    if (dash.position.z > 10) dash.position.z -= 230;
   }
-  for (const post of roadPosts) {
-    post.position.z += worldSpeed * 1.5;
-    if (post.position.z > 10) post.position.z -= 216;
-  }
-
-  trafficClock += dt;
-  clueClock += dt;
-  if (trafficClock > Math.max(520, 1250 - level * 140)) {
-    createTraffic();
-    trafficClock = 0;
-  }
-  if (clueClock > 2100 && found.length < 5) {
-    createClue();
-    clueClock = 0;
+  for (const post of roadsidePosts) {
+    post.position.z += move * 1.15;
+    if (post.position.z > 12) post.position.z -= 240;
   }
 
-  for (const item of [...traffic]) {
-    item.mesh.position.z += worldSpeed * (item.kind === "clue" ? 1.45 : 1.2);
-    item.mesh.rotation.y = item.kind === "clue" ? time / 700 : 0;
+  if (trafficTimer > Math.max(520, 1300 - level * 160)) {
+    spawnCar();
+    trafficTimer = 0;
+  }
+  if (clueTimer > 2300 && found.length < 5) {
+    spawnClue();
+    clueTimer = 0;
+  }
 
-    const sameLane = Math.abs(item.mesh.position.x - lanePositions[lane]) < 1.1;
-    if (sameLane && item.mesh.position.z > 2.8 && item.mesh.position.z < 6.7) {
-      scene.remove(item.mesh);
-      traffic = traffic.filter(x => x !== item);
-      if (item.kind === "clue") {
+  for (const o of [...objects]) {
+    o.mesh.position.z += move * (o.kind === "clue" ? 1.55 : 1.25);
+    if (o.kind === "clue") {
+      o.mesh.rotation.y += dt * .0018;
+      o.mesh.position.y = -.15 + Math.sin(now * .004) * .16;
+    }
+
+    if (o.lane === lane && o.mesh.position.z > 1.5 && o.mesh.position.z < 7) {
+      scene.remove(o.mesh);
+      objects = objects.filter(x => x !== o);
+      if (o.kind === "clue") {
         collectClue();
       } else {
-        finishGame("Collision! Fog swallows the road. Your evidence is saved; try another drive.");
-        drawScene();
+        endDrive("A collision sends the car into the fog. Your clues are saved; try another drive.");
         return;
       }
-    } else if (item.mesh.position.z > 12) {
-      scene.remove(item.mesh);
-      traffic = traffic.filter(x => x !== item);
+    } else if (o.mesh.position.z > 12) {
+      scene.remove(o.mesh);
+      objects = objects.filter(x => x !== o);
     }
   }
 
-  // Smooth first-person lane movement and steering-wheel rotation
-  targetX += (lanePositions[lane] - targetX) * Math.min(1, dt / 170);
-  camera.position.x = targetX * .72;
-  carGroup.position.x = targetX;
-  steeringWheel.rotation.z = (1 - lane) * .38;
-  camera.rotation.z = (lane - 1) * -.018;
-
-  const checkpoint = level - 1;
-  const checkpointDistance = (checkpoint + 1) * 320;
-  if (level <= 3 && distance >= checkpointDistance && !asked[checkpoint]) {
-    showQuestion(checkpoint);
-    drawScene();
-    updateLabels();
+  const checkpoints = [350, 700, 1050];
+  if (questionIndex < 3 && distance >= checkpoints[questionIndex]) {
+    showQuestion(questionIndex);
+    updateHud();
+    render();
     return;
   }
 
   if (distance >= 1300) {
     if (found.length >= 3) {
-      finishGame("The tower gate opens. Twelve chimes ring. Then the thirteenth. A door opens inside the clock, and a voice whispers: “You found the road. Now find me.”");
+      endDrive("The tower gate opens. Twelve chimes ring. Then the thirteenth. A door opens inside the clock, and a voice whispers: “You found the road. Now find me.”");
     } else {
-      finishGame("You reach the tower, but its gate stays shut. Collect at least three clues and drive again to reveal what waits inside.");
+      endDrive("You reach the tower, but its gate is sealed. Collect at least three clues and drive again to reveal what waits inside.");
     }
-    drawScene();
     return;
   }
 
-  $("#speedGauge").textContent = `SPEED ${Math.floor(speed)}`;
-  updateLabels();
-  drawScene();
-  animationId = requestAnimationFrame(loop);
-}
-
-function steer(dir) {
-  if (!running) return;
-  lane = Math.max(0, Math.min(2, lane + dir));
+  const desiredCameraX = lanes[lane] * .34;
+  camera.position.x += (desiredCameraX - camera.position.x) * Math.min(1, dt / 180);
+  camera.lookAt(camera.position.x * .55, .1, -30);
+  wheel.style.setProperty("--turn", `${(1 - lane) * 34}deg`);
+  speed = braking ? 48 : Math.min(170, 85 + level * 12 + distance / 14);
+  updateHud();
+  render();
+  raf = requestAnimationFrame(loop);
 }
 
 function enterGame() {
   const name = $("#playerName").value.trim();
   const id = $("#playerId").value.trim();
   if (!name || !id) {
-    alert("Please enter a username and player ID.");
+    alert("Enter a username and player ID to continue.");
     return;
   }
 
-  player.name = name;
-  player.id = id;
-  player.car = $("#carChoice").value;
+  driver = { name, id, car: $("#carChoice").value };
   level = Number($("#startLevel").value);
-  localStorage.setItem("mm3dPlayer", JSON.stringify(player));
-
-  loginScreen.style.display = "none";
-  gameScreen.style.display = "block";
-  $("#driverLabel").textContent = player.name;
-  $("#idLabel").textContent = player.id;
+  $("#driverLabel").textContent = name;
+  $("#idLabel").textContent = id;
+  $("#loginScreen").style.display = "none";
+  $("#gameScreen").style.display = "block";
 
   try {
     init3D();
-    buildCar();
-    updateLabels();
-    drawScene();
+    updateHud();
+    render();
   } catch (error) {
-    $("#story").textContent = "3D graphics could not start in this browser. Try an updated Chrome or Edge browser with hardware acceleration enabled.";
+    $("#gameScreen").style.display = "none";
+    $("#loginScreen").style.display = "grid";
+    alert("3D graphics could not start. Try an updated Chrome or Edge browser with WebGL enabled.");
     console.error(error);
   }
 }
 
 $("#loginButton").addEventListener("click", enterGame);
 $("#startButton").addEventListener("click", startDrive);
-$("#leftButton").addEventListener("click", () => steer(-1));
-$("#rightButton").addEventListener("click", () => steer(1));
+$("#leftButton").addEventListener("click", () => {
+  if (!running) return;
+  lane = Math.max(0, lane - 1);
+  wheel.style.setProperty("--turn", `${(1 - lane) * 34}deg`);
+});
+$("#rightButton").addEventListener("click", () => {
+  if (!running) return;
+  lane = Math.min(2, lane + 1);
+  wheel.style.setProperty("--turn", `${(1 - lane) * 34}deg`);
+});
 
 const brakeButton = $("#brakeButton");
-brakeButton.addEventListener("pointerdown", event => {
-  event.preventDefault();
-  braking = true;
-});
+brakeButton.addEventListener("pointerdown", e => { e.preventDefault(); braking = true; });
 ["pointerup", "pointerleave", "pointercancel"].forEach(type =>
   brakeButton.addEventListener(type, () => braking = false)
 );
 
-document.addEventListener("keydown", event => {
-  if (["ArrowLeft", "ArrowRight", "ArrowDown", " "].includes(event.key)) event.preventDefault();
-  if (event.repeat && ["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") steer(-1);
-  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") steer(1);
-  if (event.key === "ArrowDown" || event.key === " ") braking = true;
+document.addEventListener("keydown", e => {
+  if (["ArrowLeft", "ArrowRight", "ArrowDown", " "].includes(e.key)) e.preventDefault();
+  if (e.repeat && ["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") {
+    if (running) lane = Math.max(0, lane - 1);
+  }
+  if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") {
+    if (running) lane = Math.min(2, lane + 1);
+  }
+  if (e.key === "ArrowDown" || e.key === " ") braking = true;
+  wheel.style.setProperty("--turn", `${(1 - lane) * 34}deg`);
 });
-document.addEventListener("keyup", event => {
-  if (event.key === "ArrowDown" || event.key === " ") braking = false;
+
+document.addEventListener("keyup", e => {
+  if (e.key === "ArrowDown" || e.key === " ") braking = false;
 });
 
 $("#exitButton").addEventListener("click", () => {
   running = false;
-  if (animationId) cancelAnimationFrame(animationId);
-  gameScreen.style.display = "none";
-  loginScreen.style.display = "grid";
+  cancelAnimationFrame(raf);
+  $("#gameScreen").style.display = "none";
+  $("#loginScreen").style.display = "grid";
+  $("#startButton").disabled = false;
 });
-updateLabels();
+
+updateHud();
 </script>
 </body>
 </html>
