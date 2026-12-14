@@ -11,27 +11,21 @@ Explore Bellweather Manor, solve riddles, collect clues, and uncover the mystery
 
 # Midnight Motorway: The Thirteenth Chime
 
-A first-person mystery driving game. Choose a car, dodge traffic, collect clues, answer questions at checkpoints, and follow the road to the 13th chime.
+A 3D first-person night driving mystery built with **HTML, CSS, JavaScript, and Three.js**.
 
-## Play
+👉 **[Play Live](https://ayushrivispute.github.io/the-thirteenth-chime/)**
 
-[Play Midnight Motorway](https://ayushrivispute.github.io/the-thirteenth-chime/midnight-motorway.html)
+## Gameplay
+- Drive through three misty night zones toward Bellweather Tower.
+- Dodge oncoming traffic and collect glowing golden clues.
+- Answer radio checkpoint questions to unlock the next stretch of road.
+- Collect at least **3 clues** and reach **1300 m** to uncover the 13th chime.
 
 ## Controls
+- **Steer:** `←` / `→` or `A` / `D` (or on-screen buttons)
+- **Brake:** Hold `↓` or `Space`
 
-- **Left / Right arrows** or **A / D** to steer
-- **Down arrow** or **Space** to brake
-- Use the on-screen buttons on a phone
-
-## Features
-
-- Driver name and player ID screen
-- Six fictional car choices
-- Three mystery levels with questions
-- First-person cockpit view and animated steering wheel
-- Traffic, clues, checkpoints, and a mystery ending
-- Saves clues and best distance in your browser
-
-## Built with
-
-HTML, CSS, and JavaScript.
+## Built With
+- Vanilla HTML5 / CSS3 / ES Modules
+- [Three.js](https://threejs.org/) (`r160`)
+- Web Audio API for procedural dashboard & radio sound effects
