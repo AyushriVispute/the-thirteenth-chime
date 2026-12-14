@@ -13,7 +13,7 @@ Explore Bellweather Manor, solve riddles, collect clues, and uncover the mystery
 
 A 3D first-person night driving mystery built with **HTML, CSS, JavaScript, and Three.js**.
 
-👉 **[Play Live](https://ayushrivispute.github.io/the-thirteenth-chime/)**
+👉 **[Play Live](https://ayushrivispute.github.io/the-thirteenth-chime/midnight-motorway.html)**
 
 ## Gameplay
 - Drive through three misty night zones toward Bellweather Tower.
