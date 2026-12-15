@@ -6,298 +6,133 @@
 <title>The Thirteenth Chime</title>
 <style>
   :root {
-    --night: #111522;
-    --panel: #1b2130;
-    --panel2: #121824;
-    --gold: #f3d58d;
-    --blue: #9cc9ef;
-    --muted: #b9c2d1;
-    --line: #414b60;
-    --pink: #d99bbe;
+    --night:#111522; --panel:#1b2130; --gold:#f3d58d;
+    --muted:#bdc5d3; --line:#414b60; --paper:#f4e7c9;
   }
-
-  * { box-sizing: border-box; }
-
+  * { box-sizing:border-box; }
   body {
-    margin: 0;
-    min-height: 100vh;
-    color: #f7f3eb;
-    font: 16px/1.5 Georgia, "Times New Roman", serif;
-    background:
-      radial-gradient(ellipse at 50% -10%, #495068 0, transparent 42%),
-      linear-gradient(#111522, #080b12);
+    margin:0; min-height:100vh; color:#f7f3eb;
+    font:16px/1.5 Georgia,"Times New Roman",serif;
+    background:radial-gradient(ellipse at 50% -10%,#49516a 0,transparent 42%),linear-gradient(#111522,#080b12);
   }
-
-  button, input { font: inherit; }
-
+  button,input { font:inherit; }
   button {
-    padding: 11px 15px;
-    border: 1px solid #737d92;
-    border-radius: 10px;
-    color: #fff;
-    background: #30394c;
-    font-weight: bold;
-    cursor: pointer;
+    padding:10px 14px; border:1px solid #737d92; border-radius:10px;
+    color:#fff; background:#30394c; font-weight:bold; cursor:pointer;
   }
-
-  button:hover { filter: brightness(1.16); transform: translateY(-1px); }
-  button:focus-visible, input:focus-visible { outline: 3px solid #f3d58d; outline-offset: 2px; }
-  button.gold { color: #21190e; border-color: var(--gold); background: var(--gold); }
-  button.soft { background: #252c3a; }
-
-  .screen {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-  }
-
-  .card {
-    width: min(100%, 820px);
-    padding: 26px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: #1a2030f5;
-    box-shadow: 0 22px 70px #0009;
-  }
-
-  h1 {
-    margin: 0 0 8px;
-    color: var(--gold);
-    font: bold clamp(2rem, 5vw, 3.2rem) Georgia, serif;
-    text-align: center;
-  }
-
-  h2 { margin: 0 0 10px; color: var(--gold); font-size: 1.12rem; }
-  .lead { color: var(--muted); text-align: center; line-height: 1.65; }
-  .note { color: var(--muted); font: .88rem/1.5 Arial, sans-serif; }
-  .center { text-align: center; margin-top: 17px; }
-
-  label { display: block; margin: 12px 0 6px; font-weight: bold; }
+  button:hover { filter:brightness(1.15); }
+  button:focus-visible,input:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  button.gold { color:#21190e; border-color:var(--gold); background:var(--gold); }
+  button.soft { background:#252c3a; }
   input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #566176;
-    border-radius: 9px;
-    color: #fff;
-    background: #0e1420;
+    width:100%; padding:11px; border:1px solid #566176; border-radius:9px;
+    color:#fff; background:#0e1420;
   }
-
-  .rules, .profile-summary {
-    margin-top: 14px;
-    padding: 14px;
-    border: 1px solid #3c4658;
-    border-radius: 11px;
-    background: #111824;
+  .screen { min-height:100vh; display:grid; place-items:center; padding:18px; }
+  .card {
+    width:min(100%,820px); padding:25px; border:1px solid var(--line);
+    border-radius:20px; background:#1a2030f5; box-shadow:0 22px 70px #0009;
   }
+  h1 { margin:0 0 8px; color:var(--gold); text-align:center; font-size:clamp(2rem,5vw,3rem); }
+  h2 { margin:0 0 9px; color:var(--gold); font-size:1.1rem; }
+  .lead,.note { color:var(--muted); line-height:1.55; }
+  .lead { text-align:center; }
+  .note { font: .88rem/1.5 Arial,sans-serif; }
+  label { display:block; margin:12px 0 6px; font-weight:bold; }
+  .rules,.profile-summary {
+    margin-top:13px; padding:13px; border:1px solid #3c4658;
+    border-radius:11px; background:#111824;
+  }
+  .center { margin-top:15px; text-align:center; }
 
-  #game { display: none; padding: 12px; }
-  .wrap { width: min(100%, 980px); margin: auto; }
-
+  #game { display:none; padding:12px; }
+  .wrap { width:min(100%,1000px); margin:auto; }
   .top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 10px 13px;
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    background: var(--panel);
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    gap:10px; padding:10px 13px; border:1px solid var(--line);
+    border-radius:13px; background:var(--panel);
   }
-
-  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+  .top strong { color:var(--gold); }
+  .stats { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
   .stat {
-    min-width: 80px;
-    padding: 7px 9px;
-    border-radius: 8px;
-    color: var(--muted);
-    background: #101621;
-    text-align: center;
-    font: .8rem Arial, sans-serif;
+    min-width:77px; padding:7px; border-radius:8px; color:var(--muted);
+    background:#101621; text-align:center; font: .8rem Arial,sans-serif;
   }
-  .stat b { display: block; margin-top: 3px; color: var(--gold); font-size: 1rem; }
+  .stat b { display:block; margin-top:3px; color:var(--gold); font-size:1rem; }
 
   .scene {
-    --scene1: #29324b;
-    --scene2: #131927;
-    position: relative;
-    isolation: isolate;
-    min-height: 330px;
-    overflow: hidden;
-    margin-top: 12px;
-    padding: 24px;
-    border: 1px solid #68758c;
-    border-radius: 17px;
-    background:
-      radial-gradient(ellipse at 50% 72%, #e7bd7733 0, transparent 42%),
-      linear-gradient(150deg, var(--scene1), var(--scene2) 72%);
-    box-shadow: 0 15px 40px #0007;
-    perspective: 900px;
+    --c1:#373b55; --c2:#131927;
+    position:relative; isolation:isolate; min-height:330px; overflow:hidden;
+    margin-top:12px; padding:22px; border:1px solid #68758c; border-radius:17px;
+    background:radial-gradient(ellipse at 50% 75%,#e7bd7733 0,transparent 42%),linear-gradient(150deg,var(--c1),var(--c2) 72%);
+    perspective:900px; box-shadow:0 15px 40px #0007;
   }
-
   .scene::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    left: -8%;
-    right: -8%;
-    bottom: -45px;
-    height: 46%;
-    transform: rotateX(58deg);
-    transform-origin: bottom;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 24%, #a6b8cf16 24.2% 24.5%, transparent 25% 49%),
-      linear-gradient(#444554, #171b28);
-    border-top: 2px solid #a9b2bf55;
+    content:""; position:absolute; z-index:-1; left:-8%; right:-8%; bottom:-45px; height:46%;
+    transform:rotateX(58deg); transform-origin:bottom;
+    background:repeating-linear-gradient(90deg,transparent 0 24%,#a6b8cf16 24.2% 24.5%,transparent 25% 49%),linear-gradient(#444554,#171b28);
+    border-top:2px solid #a9b2bf55;
   }
-
   .scene::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 110px;
-    height: 110px;
-    top: 34px;
-    right: 12%;
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff4c9 0 5%, #f3d58d 6% 10%, #f3d58d22 40%, transparent 70%);
-    animation: moonFloat 5s ease-in-out infinite;
+    content:""; position:absolute; z-index:-1; width:105px; height:105px; top:28px; right:12%;
+    border-radius:50%; background:radial-gradient(circle,#fff4c9 0 6%,#f3d58d 7% 12%,#f3d58d22 42%,transparent 72%);
+    animation:moon 5s ease-in-out infinite;
   }
-
   .scene-content {
-    max-width: 760px;
-    padding: 20px;
-    border: 1px solid #c7d0e133;
-    border-radius: 14px;
-    background: #0c1119c9;
-    backdrop-filter: blur(2px);
-    animation: appear .55s ease both;
+    max-width:780px; padding:19px; border:1px solid #c7d0e133; border-radius:14px;
+    background:#0c1119ce; backdrop-filter:blur(2px); animation:arrive .5s ease both;
   }
-
-  .scene-title {
-    margin: 0 0 8px;
-    color: #fff1c2;
-    font-size: clamp(1.35rem, 4vw, 2rem);
+  .scene-title { margin:4px 0 9px; color:#fff1c2; font-size:clamp(1.35rem,4vw,2rem); }
+  #sceneText { white-space:pre-line; line-height:1.7; }
+  .chapter-name { color:#d7c69a; font: .8rem Arial,sans-serif; letter-spacing:.12em; }
+  .floating { display:inline-block; margin-right:7px; color:#ffe7a1; animation:bob 2.3s ease-in-out infinite; }
+  .clock {
+    position:absolute; right:8%; bottom:11%; width:70px; height:70px;
+    border:4px solid #d9c99588; border-radius:50%; box-shadow:0 0 30px #f3d58d44;
+    animation:pulse 3s ease-in-out infinite;
   }
+  .clock::before,.clock::after { content:""; position:absolute; left:50%; top:18%; width:3px; height:32%; transform-origin:bottom; background:var(--gold); }
+  .clock::before { transform:translateX(-50%) rotate(20deg); }
+  .clock::after { transform:translateX(-50%) rotate(125deg); }
 
-  #sceneText { white-space: pre-line; line-height: 1.72; }
-
-  .floating {
-    display: inline-block;
-    margin-right: 8px;
-    color: #ffe7a1;
-    font-size: 1.5rem;
-    animation: bob 2.4s ease-in-out infinite;
-    filter: drop-shadow(0 0 8px #f2d47b88);
+  .clue {
+    display:none; margin-top:12px; padding:11px; border-left:4px solid var(--gold);
+    border-radius:7px; color:#fff0bd; background:#373021;
   }
-
-  .clock-mark {
-    position: absolute;
-    right: 9%;
-    bottom: 12%;
-    width: 78px;
-    height: 78px;
-    border: 4px solid #d9c99588;
-    border-radius: 50%;
-    box-shadow: 0 0 35px #f3d58d44, inset 0 0 20px #f3d58d22;
-    animation: clockPulse 3s ease-in-out infinite;
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:13px; }
+  .choices button { width:100%; text-align:left; line-height:1.4; }
+  .lower { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:11px; }
+  .panel { padding:13px; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+  .panel p { margin:4px 0; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; }
+  .chip { padding:6px 9px; border-radius:8px; color:var(--muted); background:#101621; font: .84rem Arial,sans-serif; }
+  .diary-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .diary-controls input { flex:1 1 150px; }
+  .diary-pages { display:flex; gap:7px; flex-wrap:wrap; margin-top:9px; }
+  .diary-page {
+    flex:1 1 190px; min-height:95px; padding:12px; border-radius:9px;
+    color:#362b1d; background:var(--paper); box-shadow:inset 0 0 0 1px #aa9167;
   }
-
-  .clock-mark::before, .clock-mark::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 18%;
-    width: 3px;
-    height: 32%;
-    background: #f3d58d;
-    transform-origin: bottom;
-  }
-
-  .clock-mark::before { transform: translateX(-50%) rotate(20deg); }
-  .clock-mark::after { transform: translateX(-50%) rotate(125deg); }
-
-  .clue-banner {
-    display: none;
-    margin-top: 12px;
-    padding: 11px;
-    border-left: 4px solid var(--gold);
-    border-radius: 7px;
-    color: #fff0bd;
-    background: #373021;
-    animation: appear .4s ease both;
-  }
-
-  .choices {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-top: 13px;
-  }
-
-  .choices button { width: 100%; text-align: left; line-height: 1.4; }
-
-  .bottom {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 11px;
-  }
-
-  .panel {
-    padding: 13px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--panel);
-  }
-
-  .panel p { margin: 4px 0; }
-  .gems { color: #a8e9ef; }
-  .score-list { display: flex; flex-wrap: wrap; gap: 7px; }
-  .score-chip {
-    padding: 6px 9px;
-    border-radius: 8px;
-    color: var(--muted);
-    background: #101621;
-    font: .84rem Arial, sans-serif;
-  }
-
-  .profile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
+  .diary-page.locked { color:#b5b2ad; background:#282d37; box-shadow:inset 0 0 0 1px #545c68; }
   .toast {
-    position: fixed;
-    z-index: 10;
-    left: 50%;
-    bottom: 20px;
-    transform: translate(-50%, 20px);
-    padding: 11px 15px;
-    border: 1px solid #b9a66b;
-    border-radius: 10px;
-    color: #fff0bd;
-    background: #22202a;
-    opacity: 0;
-    pointer-events: none;
-    transition: .25s;
+    position:fixed; z-index:10; left:50%; bottom:18px; transform:translate(-50%,20px);
+    padding:10px 14px; border:1px solid #b9a66b; border-radius:10px;
+    color:#fff0bd; background:#22202a; opacity:0; pointer-events:none; transition:.25s;
   }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
 
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @keyframes arrive { from{opacity:0;transform:translateY(14px) rotateX(5deg)} to{opacity:1;transform:translateY(0) rotateX(0)} }
+  @keyframes bob { 0%,100%{transform:translateY(0) rotateY(0)} 50%{transform:translateY(-8px) rotateY(18deg)} }
+  @keyframes moon { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06) rotate(4deg)} }
 
-  @keyframes appear {
-    from { opacity: 0; transform: translateY(14px) rotateX(5deg); }
-    to { opacity: 1; transform: translateY(0) rotateX(0); }
-  }
-  @keyframes bob { 0%,100% { transform: translateY(0) rotateY(0); } 50% { transform: translateY(-9px) rotateY(18deg); } }
-  @keyframes moonFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-  @keyframes clockPulse { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.06) rotate(4deg); } }
-
-  @media (max-width: 650px) {
-    .card { padding: 18px; }
-    .scene { min-height: 390px; padding: 12px; }
-    .scene-content { padding: 15px; }
-    .choices, .bottom { grid-template-columns: 1fr; }
-    .clock-mark { width: 54px; height: 54px; right: 6%; bottom: 6%; }
-    .top { justify-content: center; }
+  @media(max-width:650px) {
+    .card { padding:18px; }
+    .scene { min-height:390px; padding:12px; }
+    .scene-content { padding:14px; }
+    .choices,.lower { grid-template-columns:1fr; }
+    .clock { width:52px; height:52px; right:5%; bottom:5%; }
+    .top { justify-content:center; }
   }
 </style>
 </head>
@@ -306,30 +141,21 @@
 <section id="loginScreen" class="screen">
   <div class="card">
     <h1>The Thirteenth Chime</h1>
-    <p class="lead">
-      A mysterious treasure hunt through Bellweather Manor.
-      Follow clues, solve riddles, choose your path, and discover what rings after midnight.
-    </p>
-
+    <p class="lead">Explore Bellweather Manor, solve riddles, find the diary, and discover who sent the envelope.</p>
     <label for="username">Choose a player name</label>
     <input id="username" maxlength="24" placeholder="For example, Moon Detective">
 
     <div class="rules">
-      <strong>How to play:</strong> Read each scene and choose what to do.
-      Correct answers earn extra points. Finding a clue earns points and a gem.
-      Your choices can lead to different paths and endings.
+      <strong>How to play:</strong> Choose paths, answer riddles, and collect clues.
+      The diary has three locked pages. Each passcode is revealed by a clue in the story.
+      Earn points and gems as you investigate.
     </div>
-
     <div class="rules">
-      <strong>About your profile:</strong> This game saves your name, score, gems,
-      and progress in this browser on this device. It does not use Google login,
-      ask for a password, or verify a phone number.
+      <strong>Profile note:</strong> Your name, progress, score, and unlocked diary pages
+      are saved only in this browser on this device. This is not Google sign-in or a secure account.
     </div>
-
     <div id="savedProfile" class="profile-summary" hidden></div>
-    <div class="center">
-      <button id="playButton" class="gold">Begin the mystery</button>
-    </div>
+    <div class="center"><button id="playButton" class="gold">Begin the mystery</button></div>
   </div>
 </section>
 
@@ -340,34 +166,44 @@
       <div class="stats">
         <div class="stat">Chapter<b id="chapterLabel">1</b></div>
         <div class="stat">Points<b id="pointsLabel">0</b></div>
-        <div class="stat">Gems<b id="gemsLabel">0</b></div>
+        <div class="stat">Gems<b id="gemsLabel">💎 0</b></div>
         <div class="stat">Clues<b id="cluesLabel">0</b></div>
       </div>
       <button id="saveExit" class="soft">Save & exit</button>
     </header>
 
     <main id="scene" class="scene">
-      <div class="clock-mark" aria-hidden="true"></div>
+      <div class="clock" aria-hidden="true"></div>
       <article class="scene-content">
-        <div><span class="floating" aria-hidden="true">✦</span><span id="chapterName"></span></div>
+        <div class="chapter-name"><span class="floating">✦</span><span id="chapterName"></span></div>
         <h2 id="sceneTitle" class="scene-title"></h2>
         <div id="sceneText"></div>
-        <div id="clueBanner" class="clue-banner"></div>
+        <div id="clueBanner" class="clue"></div>
         <div id="choices" class="choices"></div>
       </article>
     </main>
 
-    <div class="bottom">
+    <div class="lower">
       <section class="panel">
         <h2>Your evidence</h2>
-        <div id="evidenceList" class="small">No clues found yet.</div>
+        <div id="evidenceList" class="note">No clues found yet.</div>
       </section>
       <section class="panel">
-        <h2>Level scores</h2>
-        <div id="scoreList" class="score-list"></div>
+        <h2>Chapter scores</h2>
+        <div id="scoreList" class="chips"></div>
       </section>
     </div>
-    <p class="note">Progress is stored locally in this browser. Clearing browser data may erase it.</p>
+
+    <section class="panel" style="margin-top:10px">
+      <h2>The locked diary</h2>
+      <p class="note">Find passcode clues in the story, then enter a code to read a page.</p>
+      <div class="diary-controls">
+        <input id="diaryCode" autocomplete="off" placeholder="Enter a diary passcode">
+        <button id="unlockDiary" class="gold">Unlock page</button>
+      </div>
+      <div id="diaryPages" class="diary-pages"></div>
+    </section>
+    <p class="note">The diary codes are gameplay puzzles, not account passwords. Progress stays in this browser.</p>
   </div>
 </section>
 
@@ -375,555 +211,351 @@
 
 <script>
 (() => {
-  const $ = selector => document.querySelector(selector);
-  const STORAGE_KEY = "thirteenthChimePlayerV2";
+  const $ = s => document.querySelector(s);
+  const KEY = "thirteenthChimeDiaryGameV1";
+
+  const diary = [
+    { code:"13", clue:"The extra clock strike at midnight.", text:"Diary page 1 — October 13\nThe clock rang thirteen times tonight. Father says it is only a broken mechanism. But I counted carefully: the final chime came from inside the tower, not from the clock face." },
+    { code:"ECHO", clue:"The library riddle’s answer.", text:"Diary page 2 — October 14\nI heard an echo in the library. It repeated my words, but changed one: “The treasure is not gold” became “The treasure is not gone.” Someone has hidden a second meaning in the house." },
+    { code:"VOSS", clue:"The family name written on the silver key.", text:"Diary page 3 — October 15\nElian Voss is not missing. Elian is waiting inside the clock, caught in the minute after 12:13. The key marked V opens the way—but only when the visitor knows what the treasure really is." }
+  ];
 
   const scenes = {
-    foyer: {
-      chapter: 1, chapterName: "CHAPTER ONE · THE LETTER",
-      title: "The Manor Is Waiting",
-      text: "At midnight, Bellweather’s clock rang thirteen times. A silver envelope appeared under your door. Its map ends at an abandoned manor. The front door opens by itself, and a voice from inside says: “You came back.”",
-      choices: [
-        { label: "Search the library for the envelope’s sender", to: "library", points: 10, feedback: "You choose the quietest room first." },
-        { label: "Enter the moonlit greenhouse", to: "greenhouse", points: 10, feedback: "Cold glass trembles as you step inside." },
-        { label: "Follow the stairs into the cellar", to: "cellar", points: 10, feedback: "A draft carries the sound of distant bells." }
-      ]
-    },
+    foyer:{chapter:1,name:"CHAPTER ONE · THE LETTER",title:"The Manor Is Waiting",text:"At midnight, Bellweather’s clock rang thirteen times. A silver envelope appeared under your door. Its map ends at an abandoned manor. The front door opens by itself. A voice from inside says: “You came back.”",
+      choices:[
+        {label:"Search the library for the sender",to:"library",points:10},
+        {label:"Enter the moonlit greenhouse",to:"greenhouse",points:10},
+        {label:"Follow the stairs into the cellar",to:"cellar",points:10}
+      ]},
+    library:{chapter:1,name:"CHAPTER ONE · THE LETTER",title:"The Book That Knows Your Name",text:"A book opens to a blank page. Writing appears: “I speak without a mouth and answer without a voice. I grow louder in empty places.” What is the answer?",
+      question:true,choices:[
+        {label:"An echo",to:"libraryClue",points:25,gems:1,correct:true,feedback:"Correct. The book reveals a diary clue."},
+        {label:"A secret",to:"libraryClue",points:5,feedback:"The book stays quiet, but a loose page falls out."},
+        {label:"A bell",to:"libraryClue",points:5,feedback:"A bell rings upstairs. The page turns by itself."}
+      ]},
+    libraryClue:{chapter:1,name:"CHAPTER ONE · THE LETTER",title:"The Echo’s Message",text:"The page shows the clock tower and says: “Two paths meet where time forgets to move.” In the margin is another note: “The answer to my riddle opens my diary.”",
+      clue:"Diary code clue: the library riddle’s answer is the code for page 2.",
+      choices:[
+        {label:"Take the note to the hall clock",to:"hallClock",points:10,clue:"Echo note"},
+        {label:"Check the greenhouse for another clue",to:"greenhouse",points:10}
+      ]},
+    greenhouse:{chapter:1,name:"CHAPTER ONE · THE LETTER",title:"The Glass Garden",text:"A vine coils around a locked door. Beneath it is a riddle: “What grows when shared, but disappears when kept alone?”",
+      question:true,choices:[
+        {label:"Kindness",to:"gardenClue",points:25,gems:1,correct:true,feedback:"The vine loosens. A glass petal falls into your hand."},
+        {label:"A secret",to:"gardenClue",points:5,feedback:"The vine tightens, then leaves a mark on the glass."},
+        {label:"A shadow",to:"gardenClue",points:5,feedback:"The garden darkens. Something moves behind the leaves."}
+      ]},
+    gardenClue:{chapter:1,name:"CHAPTER ONE · THE LETTER",title:"A Reflection Behind You",text:"The glass petal reflects someone standing behind you. When you turn, the room is empty. A tiny V is etched into the petal.",
+      clue:"Glass petal: a tiny V is etched into its edge.",
+      choices:[
+        {label:"Carry the petal to the hall clock",to:"hallClock",points:10,clue:"Glass petal"},
+        {label:"Follow the shadow into the cellar",to:"cellar",points:10}
+      ]},
+    cellar:{chapter:1,name:"CHAPTER ONE · THE LETTER",title:"The Three Pipes",text:"Three pipes cross the cellar wall. They are marked with an eye, a moon, and a key. A note says: “Choose what opens the way, not what watches it.”",
+      question:true,choices:[
+        {label:"Turn the key pipe",to:"keyClue",points:25,gems:1,correct:true,feedback:"A hidden compartment opens."},
+        {label:"Turn the eye pipe",to:"keyClue",points:5,feedback:"A drop falls. You hear a lock click."},
+        {label:"Turn the moon pipe",to:"keyClue",points:5,feedback:"The wall glows, revealing scratches by the key."}
+      ]},
+    keyClue:{chapter:1,name:"CHAPTER ONE · THE LETTER",title:"The Silver Key",text:"Inside is a warm silver key marked V. On the key’s tag, the family name VOSS is written. A diary page begins: “The family name is the third code.”",
+      clue:"Diary code clue: the Voss family name is the code for page 3.",
+      choices:[
+        {label:"Find the hall clock",to:"hallClock",points:10,clue:"Silver key"},
+        {label:"Search the cellar wall for a second exit",to:"hallClock",points:10}
+      ]},
+    hallClock:{chapter:1,name:"CHAPTER ONE · THE LETTER",title:"The Clock With No Hands",text:"The hall clock has no hands, but ticks thirteen times. A round glass socket sits beneath its face. A note reads: “The first diary code is the number of chimes after midnight.”",
+      question:true,choices:[
+        {label:"Place the glass petal in the socket",to:"road",points:25,gems:1,correct:true,feedback:"The clock opens like a door onto a hidden road."},
+        {label:"Use the silver key",to:"road",points:15,feedback:"The key turns, though the clock has no visible lock."},
+        {label:"Knock thirteen times",to:"road",points:10,feedback:"On the final knock, the wall swings inward."}
+      ]},
 
-    library: {
-      chapter: 1, chapterName: "CHAPTER ONE · THE LETTER",
-      title: "The Book That Knows Your Name",
-      text: "A book slides from the shelf and opens to a blank page. Slowly, writing appears: “I speak without a mouth and answer without a voice. I grow louder in empty places.”",
-      question: "What is the answer?",
-      choices: [
-        { label: "An echo", to: "libraryClue", points: 25, gems: 1, correct: true, feedback: "Correct. The book’s pages flutter open to reveal a clue." },
-        { label: "A secret", to: "libraryClue", points: 5, feedback: "The book stays quiet, but a loose page slips from its cover." },
-        { label: "A bell", to: "libraryClue", points: 5, feedback: "A bell rings somewhere upstairs. The page remains blank." }
-      ]
-    },
+    road:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Road That Wasn’t on the Map",text:"Beyond the clock is a moonlit road. A sign points to PLATFORM 13 and HOME. The radio crackles: “One path leads to the treasure. The other to the person who hid it.”",
+      choices:[
+        {label:"Follow the Platform 13 sign",to:"platform",points:10},
+        {label:"Take the road marked Home",to:"homeRoad",points:10},
+        {label:"Follow the strange radio signal",to:"radioPath",points:15}
+      ]},
+    platform:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"Platform 13",text:"An empty platform waits beneath the road. A ticket machine asks: “I have cities but no houses, forests but no trees, and roads but no cars. What am I?”",
+      question:true,choices:[
+        {label:"A map",to:"ticketClue",points:25,gems:1,correct:true,feedback:"The machine prints a ticket stamped PLATFORM 13."},
+        {label:"A dream",to:"ticketClue",points:5,feedback:"The machine hums and prints a blank ticket."},
+        {label:"A photograph",to:"ticketClue",points:5,feedback:"The screen flickers and displays a map."}
+      ]},
+    ticketClue:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Passenger Who Isn’t There",text:"A silent train arrives. Through its window you see yourself holding a second envelope. The ticket is warm. One side is stamped with the first diary code clue.",
+      clue:"Platform ticket: stamped 13. Diary page 1 uses the number of the extra chime.",
+      choices:[
+        {label:"Board the train",to:"train",points:15,clue:"Platform 13 ticket"},
+        {label:"Follow the tracks to the old tunnel",to:"tunnel",points:10,clue:"Platform 13 ticket"}
+      ]},
+    homeRoad:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Road Home",text:"The road looks like your street, but every house has the same lit window. A figure in your coat waves from one of them.",
+      choices:[
+        {label:"Ask who sent the envelope",to:"sender",points:15},
+        {label:"Keep driving toward the tower lights",to:"tunnel",points:10},
+        {label:"Inspect the back of the road sign",to:"map",points:10}
+      ]},
+    radioPath:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Voice in the Static",text:"The radio counts backward from thirteen. At zero, it says your name. A map slides from the dashboard, showing a route through the old tunnel.",
+      clue:"Radio map: the tunnel has two routes, CLOCK and PERSON.",
+      choices:[
+        {label:"Follow the map through the tunnel",to:"tunnel",points:15,clue:"Radio map"},
+        {label:"Ask the voice what the treasure is",to:"sender",points:10}
+      ]},
+    map:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Changing Map",text:"The sign’s back is a map. While you watch, the route redraws itself and ends at a room inside the clock tower.",
+      clue:"Changing map: the tower contains a room inside its clock.",
+      choices:[
+        {label:"Take the tunnel route",to:"tunnel",points:10,clue:"Changing map"},
+        {label:"Return to the radio road",to:"radioPath",points:10}
+      ]},
+    train:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Empty Passenger Car",text:"A recorder plays a voice that sounds like yours: “The treasure is not gold. Ask who remembers the first chime.”",
+      clue:"Recording: “The treasure is not gold.”",
+      choices:[
+        {label:"Take the recording to the tunnel",to:"tunnel",points:15,clue:"Voice recording"},
+        {label:"Ask the recorder who sent it",to:"sender",points:10,clue:"Voice recording"}
+      ]},
+    sender:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Envelope Sender",text:"The figure removes its hood. It has your face, but older eyes. “I sent the envelope,” it says. “What happened at 12:13?”",
+      question:true,choices:[
+        {label:"The clock stopped",to:"tunnel",points:20,correct:true,feedback:"“It forgot which moment it was in,” the figure says."},
+        {label:"The treasure was stolen",to:"tunnel",points:5,feedback:"The figure sighs: “You still think it is gold.”"},
+        {label:"Someone disappeared",to:"tunnel",points:15,feedback:"The figure looks toward the distant tower."}
+      ]},
+    tunnel:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Tunnel Fork",text:"Two tunnels split ahead. One is marked THE CLOCK. The other is marked THE PERSON. The radio whispers: “The right path may not be the shortest.”",
+      choices:[
+        {label:"Take the Clock tunnel",to:"clockTunnel",points:15},
+        {label:"Take the Person tunnel",to:"personTunnel",points:15},
+        {label:"Inspect the wall between them",to:"hiddenPassage",points:20,gems:1}
+      ]},
+    clockTunnel:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Clock Tunnel",text:"The walls are covered with clock faces. One has thirteen numbers. At the end is a crescent-shaped keyhole.",
+      choices:[
+        {label:"Use the silver key",to:"tower",points:20,clue:"Silver key used"},
+        {label:"Count the chimes and follow their echo",to:"hiddenPassage",points:15}
+      ]},
+    personTunnel:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Person Tunnel",text:"Footprints walk away from the road, then suddenly turn and come toward you. A photograph is tucked into the wall.",
+      clue:"Old photograph: someone is standing inside the tower clock.",
+      choices:[
+        {label:"Keep the photograph and go to the tower",to:"tower",points:20,clue:"Old photograph"},
+        {label:"Follow the footprints backward",to:"hiddenPassage",points:15}
+      ]},
+    hiddenPassage:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"The Wall Between Roads",text:"A narrow passage opens. Your reflection walks ahead, stops, and points toward the tower. It mouths a word: ECHO.",
+      clue:"Diary code clue: the answer to the library riddle is the code for diary page 2.",
+      choices:[
+        {label:"Follow the reflection",to:"tower",points:20,gems:1,clue:"Mirror clue"},
+        {label:"Ask the reflection what can be broken without touch",to:"reflection",points:15}
+      ]},
+    reflection:{chapter:2,name:"CHAPTER TWO · THE VANISHING ROAD",title:"A Question for Your Reflection",text:"Your reflection asks: “What can be broken without being touched?”",
+      question:true,choices:[
+        {label:"A promise",to:"tower",points:25,gems:1,correct:true,feedback:"The mirror becomes a doorway."},
+        {label:"A window",to:"tower",points:5,feedback:"The reflection shakes its head, then opens the way."},
+        {label:"Silence",to:"tower",points:15,feedback:"The reflection smiles: “Close enough.”"}
+      ]},
 
-    libraryClue: {
-      chapter: 1, chapterName: "CHAPTER ONE · THE LETTER",
-      title: "The Echo’s Message",
-      text: "The page carries a sketch of the manor’s clock tower. On its back is a sentence: “Two paths meet where time forgets to move.” A pearl of light floats out of the book.",
-      clue: "Echo note: “Two paths meet where time forgets to move.”",
-      choices: [
-        { label: "Take the note to the hall clock", to: "hallRiddle", points: 10, clue: "Echo note" },
-        { label: "Check whether the greenhouse has another entrance", to: "greenhouse", points: 10 }
-      ]
-    },
+    tower:{chapter:3,name:"CHAPTER THREE · THE THIRTEENTH CHIME",title:"The Tower at the End",text:"Bellweather Tower rises from the fog. Its clock reads 12:13. A door in the clock face has no handle. Three symbols glow: a key, an eye, and an empty circle.",
+      choices:[
+        {label:"Touch the key symbol",to:"keyEnding",points:15},
+        {label:"Look through the eye symbol",to:"eyeRiddle",points:15},
+        {label:"Place your hand on the empty circle",to:"finalRiddle",points:20,gems:1}
+      ]},
+    eyeRiddle:{chapter:3,name:"CHAPTER THREE · THE THIRTEENTH CHIME",title:"The Eye in the Clock",text:"Inside is a chair and a blank diary. A voice asks: “What belongs to you, but other people use more than you do?”",
+      question:true,choices:[
+        {label:"Your name",to:"nameEnding",points:25,gems:1,correct:true,feedback:"The diary writes your name."},
+        {label:"Your shadow",to:"shadowEnding",points:10,feedback:"Your shadow walks toward the chair."},
+        {label:"Your story",to:"storyEnding",points:20,feedback:"The blank pages begin to fill."}
+      ]},
+    finalRiddle:{chapter:3,name:"CHAPTER THREE · THE THIRTEENTH CHIME",title:"The Empty Circle",text:"The tower asks: “The treasure is not gold. What has this journey given you?”",
+      question:true,choices:[
+        {label:"The truth",to:"truthEnding",points:25,gems:2,correct:true,feedback:"The clock begins to open."},
+        {label:"A new question",to:"questionEnding",points:20,gems:1,feedback:"The clock rings once, then waits."},
+        {label:"A chance to choose again",to:"choiceEnding",points:20,gems:1,feedback:"The clock hands turn backward."}
+      ]},
 
-    greenhouse: {
-      chapter: 1, chapterName: "CHAPTER ONE · THE LETTER",
-      title: "The Glass Garden",
-      text: "A vine coils around a locked glass door. Beneath it, someone has scratched a riddle: “What grows when it is shared, but disappears when kept alone?”",
-      question: "What answer will you give the garden?",
-      choices: [
-        { label: "Kindness", to: "gardenClue", points: 25, gems: 1, correct: true, feedback: "The vine loosens. A glass petal falls into your hand." },
-        { label: "A secret", to: "gardenClue", points: 5, feedback: "The vine tightens, then leaves a thorn-shaped mark on the glass." },
-        { label: "A shadow", to: "gardenClue", points: 5, feedback: "The garden darkens. Something moves behind the leaves." }
-      ]
-    },
-
-    gardenClue: {
-      chapter: 1, chapterName: "CHAPTER ONE · THE LETTER",
-      title: "A Reflection Behind You",
-      text: "The glass petal shows a reflection of someone standing behind you. When you turn around, the room is empty. A tiny V is etched into the petal.",
-      clue: "Glass petal: a tiny V is etched into its edge.",
-      choices: [
-        { label: "Carry the petal to the hall clock", to: "hallRiddle", points: 10, clue: "Glass petal" },
-        { label: "Follow the shadow into the cellar", to: "cellar", points: 10 }
-      ]
-    },
-
-    cellar: {
-      chapter: 1, chapterName: "CHAPTER ONE · THE LETTER",
-      title: "The Three Pipes",
-      text: "Three pipes cross the cellar wall. They are marked with an eye, a moon, and a key. A note reads: “Choose what opens the way, not what watches it.”",
-      question: "Which pipe should you turn?",
-      choices: [
-        { label: "The key", to: "cellarClue", points: 25, gems: 1, correct: true, feedback: "The key pipe turns. A hidden compartment clicks open." },
-        { label: "The eye", to: "cellarClue", points: 5, feedback: "A drop of water falls from the eye pipe. You hear a lock click nearby." },
-        { label: "The moon", to: "cellarClue", points: 5, feedback: "The moon pipe glows, revealing scratches around the key." }
-      ]
-    },
-
-    cellarClue: {
-      chapter: 1, chapterName: "CHAPTER ONE · THE LETTER",
-      title: "A Key With No Keyhole",
-      text: "Inside the compartment is a silver key marked V. It is warm, as if someone has just been holding it. Behind you, the cellar door swings shut.",
-      clue: "Silver key: marked with the letter V.",
-      choices: [
-        { label: "Find the hall clock", to: "hallRiddle", points: 10, clue: "Silver key" },
-        { label: "Search the wall for another way out", to: "hallRiddle", points: 10 }
-      ]
-    },
-
-    hallRiddle: {
-      chapter: 1, chapterName: "CHAPTER ONE · THE LETTER",
-      title: "The Clock With No Hands",
-      text: "The hall clock has no hands, but it ticks thirteen times. A round glass socket sits beneath its face. The echo note and glass petal both begin to glow.",
-      question: "The note says two paths meet where time stops. What do you do?",
-      choices: [
-        { label: "Place the glass petal in the socket", to: "chapterTwoRoad", points: 25, gems: 1, correct: true, feedback: "The clock face opens like a door onto a road beneath the manor." },
-        { label: "Use the silver key on the clock", to: "chapterTwoRoad", points: 15, feedback: "The key turns. The clock opens, though it seems to have no lock." },
-        { label: "Knock thirteen times", to: "chapterTwoRoad", points: 10, feedback: "On the thirteenth knock, the wall swings inward." }
-      ]
-    },
-
-    chapterTwoRoad: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "A Road That Wasn’t on the Map",
-      text: "Beyond the clock is a moonlit motorway. A road sign points in two directions: PLATFORM 13 and HOME. Your radio crackles: “One road leads to the treasure. The other leads to the person who hid it.”",
-      choices: [
-        { label: "Follow the Platform 13 sign", to: "platform", points: 10 },
-        { label: "Take the road marked Home", to: "homeRoad", points: 10 },
-        { label: "Ignore both signs and follow the radio signal", to: "radioPath", points: 15 }
-      ]
-    },
-
-    platform: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "Platform 13",
-      text: "The platform is empty except for a ticket machine. It asks a question: “I have cities but no houses, forests but no trees, and roads but no cars. What am I?”",
-      question: "What will you answer?",
-      choices: [
-        { label: "A map", to: "platformClue", points: 25, gems: 1, correct: true, feedback: "The machine prints a ticket stamped PLATFORM 13." },
-        { label: "A dream", to: "platformClue", points: 5, feedback: "The machine hums. A ticket appears anyway, blank on one side." },
-        { label: "A photograph", to: "platformClue", points: 5, feedback: "The screen flickers and displays an old map." }
-      ]
-    },
-
-    platformClue: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Passenger Who Isn’t There",
-      text: "A train arrives without making a sound. Through its window you see yourself sitting inside, holding a second envelope. The ticket grows warm in your hand.",
-      clue: "Platform 13 ticket: the destination field is scratched out.",
-      choices: [
-        { label: "Board the silent train", to: "trainCar", points: 15, clue: "Platform 13 ticket" },
-        { label: "Follow the tracks toward the tower", to: "tunnelQuestion", points: 10, clue: "Platform 13 ticket" }
-      ]
-    },
-
-    homeRoad: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Road Home",
-      text: "The road looks exactly like the street outside your home, but every house has the same lit window. A figure waves from one of them. It is wearing your coat.",
-      choices: [
-        { label: "Ask the figure who sent the envelope", to: "sender", points: 15 },
-        { label: "Keep driving toward the tower lights", to: "tunnelQuestion", points: 10 },
-        { label: "Stop and inspect the road sign", to: "mapClue", points: 10 }
-      ]
-    },
-
-    radioPath: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Voice in the Static",
-      text: "The radio voice counts backward from thirteen. At zero, it says your player name. A map slides from the dashboard, marked with a route through the old tunnel.",
-      choices: [
-        { label: "Follow the map through the tunnel", to: "tunnelQuestion", points: 15, clue: "Radio map" },
-        { label: "Ask the voice what the treasure is", to: "sender", points: 10 }
-      ]
-    },
-
-    mapClue: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Map Changes",
-      text: "The sign’s back is a map. While you watch, the route redraws itself and ends at a small room inside the clock tower.",
-      clue: "Changing map: the tower contains a room inside its clock.",
-      choices: [
-        { label: "Take the tunnel route", to: "tunnelQuestion", points: 10, clue: "Changing map" },
-        { label: "Return to the radio road", to: "radioPath", points: 10 }
-      ]
-    },
-
-    trainCar: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Empty Passenger Car",
-      text: "Every seat is empty except one. A tape recorder waits there. It plays a voice that sounds like yours: “The treasure is not gold. If you want the truth, ask who remembers the first chime.”",
-      clue: "Voice recording: “The treasure is not gold.”",
-      choices: [
-        { label: "Take the recording to the tunnel", to: "tunnelQuestion", points: 15, clue: "Voice recording" },
-        { label: "Ask the recording who sent it", to: "sender", points: 10, clue: "Voice recording" }
-      ]
-    },
-
-    sender: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Envelope Sender",
-      text: "The figure removes its hood. It has your face, but older eyes. “I sent the envelope,” it says. “But I need you to tell me why.” It holds up a mirror with a crack shaped like a key.",
-      question: "What do you ask first?",
-      choices: [
-        { label: "“What happened at 12:13?”", to: "tunnelQuestion", points: 20, correct: true, feedback: "“That was when the clock forgot which moment it was in.”" },
-        { label: "“Where is the gold?”", to: "tunnelQuestion", points: 5, feedback: "The figure sighs. “You still think it is gold.”" },
-        { label: "“Are you really me?”", to: "tunnelQuestion", points: 15, feedback: "“That depends on which version of the story you believe.”" }
-      ]
-    },
-
-    tunnelQuestion: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Tunnel Fork",
-      text: "Two tunnels split ahead. One is marked THE CLOCK. The other is marked THE PERSON. The radio whispers: “The right path may not be the shortest.”",
-      question: "Which way will you go?",
-      choices: [
-        { label: "The Clock tunnel", to: "clockTunnel", points: 15 },
-        { label: "The Person tunnel", to: "personTunnel", points: 15 },
-        { label: "Walk between the tunnels and inspect the wall", to: "hiddenPassage", points: 20, gems: 1 }
-      ]
-    },
-
-    clockTunnel: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Clock Tunnel",
-      text: "The tunnel walls are covered with clock faces. One has no numbers. Another has thirteen. At the end is a keyhole shaped like a crescent.",
-      choices: [
-        { label: "Use the silver key", to: "chapterThree", points: 20, clue: "Silver key used" },
-        { label: "Count the clock chimes", to: "hiddenPassage", points: 15 }
-      ]
-    },
-
-    personTunnel: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Person Tunnel",
-      text: "Footprints lead away from the road, then suddenly turn around and walk back toward you. A small photograph is tucked into the wall.",
-      clue: "Old photograph: someone is standing inside the tower clock.",
-      choices: [
-        { label: "Keep the photograph and go to the tower", to: "chapterThree", points: 20, clue: "Old photograph" },
-        { label: "Follow the footprints backward", to: "hiddenPassage", points: 15 }
-      ]
-    },
-
-    hiddenPassage: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "The Wall Between Roads",
-      text: "The wall opens into a narrow passage. Its ceiling is a mirror. Your reflection walks a few steps ahead, then stops and points toward the tower.",
-      clue: "Mirror clue: your reflection appears to know the route.",
-      choices: [
-        { label: "Follow the reflection", to: "chapterThree", points: 20, gems: 1, clue: "Mirror clue" },
-        { label: "Ask the reflection a question", to: "reflectionQuestion", points: 15 }
-      ]
-    },
-
-    reflectionQuestion: {
-      chapter: 2, chapterName: "CHAPTER TWO · THE VANISHING ROAD",
-      title: "A Question for Your Reflection",
-      text: "Your reflection answers before you speak: “What can be broken without being touched?”",
-      question: "What is your answer?",
-      choices: [
-        { label: "A promise", to: "chapterThree", points: 25, gems: 1, correct: true, feedback: "The mirror cracks into a doorway, but your reflection remains." },
-        { label: "A window", to: "chapterThree", points: 5, feedback: "The reflection shakes its head. The mirror opens anyway." },
-        { label: "A silence", to: "chapterThree", points: 15, feedback: "The reflection smiles. “That is close enough.”" }
-      ]
-    },
-
-    chapterThree: {
-      chapter: 3, chapterName: "CHAPTER THREE · THE THIRTEENTH CHIME",
-      title: "The Tower at the End",
-      text: "Bellweather Tower rises from the fog. Its clock reads 12:13. There is a door in the clock face, but it has no handle. Three symbols glow: a key, an eye, and an empty circle.",
-      choices: [
-        { label: "Touch the key symbol", to: "keyEnding", points: 15 },
-        { label: "Look through the eye symbol", to: "eyeQuestion", points: 15 },
-        { label: "Place your hand on the empty circle", to: "circleQuestion", points: 20, gems: 1 }
-      ]
-    },
-
-    eyeQuestion: {
-      chapter: 3, chapterName: "CHAPTER THREE · THE THIRTEENTH CHIME",
-      title: "The Eye in the Clock",
-      text: "The eye opens. Inside is a small room with a chair and a blank book. A voice asks: “What belongs to you, but other people use more than you do?”",
-      question: "What is the answer?",
-      choices: [
-        { label: "Your name", to: "nameEnding", points: 25, gems: 1, correct: true, feedback: "The eye closes, and the book writes your name." },
-        { label: "Your shadow", to: "shadowEnding", points: 10, feedback: "Your shadow moves toward the chair." },
-        { label: "Your story", to: "storyEnding", points: 20, feedback: "The blank book begins writing by itself." }
-      ]
-    },
-
-    circleQuestion: {
-      chapter: 3, chapterName: "CHAPTER THREE · THE THIRTEENTH CHIME",
-      title: "The Empty Circle",
-      text: "The circle warms beneath your hand. The tower asks: “The treasure is not gold. What has this journey given you?”",
-      question: "Choose what you believe.",
-      choices: [
-        { label: "The truth", to: "truthEnding", points: 25, gems: 2, correct: true, feedback: "The clock begins to open." },
-        { label: "A new question", to: "questionEnding", points: 20, gems: 1, feedback: "The clock rings once, then waits." },
-        { label: "A chance to choose again", to: "choiceEnding", points: 20, gems: 1, feedback: "The clock hands turn backward." }
-      ]
-    },
-
-    keyEnding: {
-      chapter: 3, chapterName: "ENDING · THE KEY",
-      title: "The Room Inside the Clock",
-      ending: true,
-      text: "The silver key turns, though there is no lock. The clock opens. Inside sits the older version of you, holding the first envelope. “The treasure is remembering who you were before the story began,” they say. The clock rings twelve times—and then the thirteenth."
-    },
-
-    nameEnding: {
-      chapter: 3, chapterName: "ENDING · THE NAME",
-      title: "The Name in the Book",
-      ending: true,
-      text: "The book fills with every choice you made. Its last page says: “A name is a door. You opened yours.” The clock rings thirteen times. Bellweather Manor vanishes, leaving the book in your hands."
-    },
-
-    shadowEnding: {
-      chapter: 3, chapterName: "ENDING · THE SHADOW",
-      title: "The Shadow That Stayed",
-      ending: true,
-      text: "Your shadow sits in the chair. It looks up and asks, “Will you remember me?” The clock rings thirteen times. When the room lights return, your shadow is standing in a different direction."
-    },
-
-    storyEnding: {
-      chapter: 3, chapterName: "ENDING · THE STORY",
-      title: "The Unwritten Page",
-      ending: true,
-      text: "The book writes the story of your journey, then leaves one blank page. The voice says: “That part is yours.” The thirteenth chime sounds. You leave the tower with a story that can still change."
-    },
-
-    truthEnding: {
-      chapter: 3, chapterName: "ENDING · THE TRUTH",
-      title: "The Treasure Was the Truth",
-      ending: true,
-      text: "The clock face opens. Behind it is no gold, only a mirror and the original map. The map is in your handwriting. You sent the envelope to yourself so you would return and finish the mystery. The thirteenth chime sounds. Now you know—and the next story is yours to write."
-    },
-
-    questionEnding: {
-      chapter: 3, chapterName: "ENDING · THE QUESTION",
-      title: "A Door Left Open",
-      ending: true,
-      text: "The clock rings thirteen times. A new door appears in its face, leading somewhere the map does not show. You have found the end of this hunt—and the beginning of another."
-    },
-
-    choiceEnding: {
-      chapter: 3, chapterName: "ENDING · THE SECOND CHANCE",
-      title: "The Clock Turns Back",
-      ending: true,
-      text: "The clock hands turn backward to the moment you opened the envelope. You remember every path, every clue, and every answer. The thirteenth chime gives you one last choice: keep the treasure, or begin the hunt again."
-    }
+    keyEnding:{chapter:3,name:"ENDING · THE KEY",title:"The Room Inside the Clock",ending:true,text:"The silver key turns, though there is no lock. Inside the clock sits an older version of you, holding the first envelope. “The treasure is remembering who you were before the story began,” they say. The clock rings twelve times—and then the thirteenth."},
+    nameEnding:{chapter:3,name:"ENDING · THE NAME",title:"The Name in the Diary",ending:true,text:"The diary fills with every choice you made. Its last page says: “A name is a door. You opened yours.” The clock rings thirteen times. Bellweather Manor vanishes, leaving the diary in your hands."},
+    shadowEnding:{chapter:3,name:"ENDING · THE SHADOW",title:"The Shadow That Stayed",ending:true,text:"Your shadow sits in the chair and asks, “Will you remember me?” The clock rings thirteen times. When the lights return, your shadow is standing in a different direction."},
+    storyEnding:{chapter:3,name:"ENDING · THE STORY",title:"The Unwritten Page",ending:true,text:"The diary writes the story of your journey, then leaves one blank page. The voice says: “That part is yours.” The thirteenth chime sounds. You leave with a story that can still change."},
+    truthEnding:{chapter:3,name:"ENDING · THE TRUTH",title:"The Treasure Was the Truth",ending:true,text:"Behind the clock is no gold, only a mirror and the original map—in your handwriting. You sent the envelope to yourself so you would return and finish the mystery. The thirteenth chime sounds. Now you know, and the next story is yours to write."},
+    questionEnding:{chapter:3,name:"ENDING · THE QUESTION",title:"A Door Left Open",ending:true,text:"The clock rings thirteen times. A new door appears in its face, leading somewhere the map does not show. You have found the end of this hunt—and the beginning of another."},
+    choiceEnding:{chapter:3,name:"ENDING · THE SECOND CHANCE",title:"The Clock Turns Back",ending:true,text:"The clock hands turn backward to the moment you opened the envelope. You remember every path, clue, and answer. The thirteenth chime gives you one last choice: keep the treasure, or begin the hunt again."}
   };
 
-  let player = loadPlayer();
+  let player = load();
 
-  function blankPlayer(name = "") {
-    return {
-      name,
-      points: 0,
-      gems: 0,
-      node: "foyer",
-      clues: [],
-      visited: [],
-      levelScores: {},
-      currentLevelPoints: 0,
-      unlockedLevel: 1,
-      completed: false,
-      lastFeedback: ""
-    };
+  function fresh(name="") {
+    return {name,points:0,gems:0,node:"foyer",clues:[],visited:[],scores:{},chapterPoints:0,unlocked:1,unlockedDiary:[],feedback:"",complete:false};
   }
 
-  function loadPlayer() {
+  function load() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && typeof saved === "object") return { ...blankPlayer(), ...saved };
-    } catch {}
-    return blankPlayer();
+      const p = JSON.parse(localStorage.getItem(KEY));
+      return p && typeof p==="object" ? {...fresh(),...p} : fresh();
+    } catch { return fresh(); }
   }
 
-  function savePlayer() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(player));
-    updateDashboard();
+  function save() {
+    localStorage.setItem(KEY,JSON.stringify(player));
+    updateStats();
   }
 
-  function toast(message) {
-    const box = $("#toast");
-    box.textContent = message;
-    box.classList.add("show");
-    setTimeout(() => box.classList.remove("show"), 1900);
+  function toast(text) {
+    const el=$("#toast");
+    el.textContent=text;
+    el.classList.add("show");
+    setTimeout(()=>el.classList.remove("show"),1800);
   }
 
-  function updateDashboard() {
-    $("#playerLabel").textContent = player.name || "Detective";
-    $("#chapterLabel").textContent = scenes[player.node]?.chapter || 1;
-    $("#pointsLabel").textContent = player.points;
-    $("#gemsLabel").textContent = "💎 " + player.gems;
-    $("#cluesLabel").textContent = player.clues.length;
+  function updateStats() {
+    $("#playerLabel").textContent=player.name||"Detective";
+    $("#chapterLabel").textContent=scenes[player.node]?.chapter||1;
+    $("#pointsLabel").textContent=player.points;
+    $("#gemsLabel").textContent="💎 "+player.gems;
+    $("#cluesLabel").textContent=player.clues.length;
 
-    const evidence = $("#evidenceList");
-    evidence.textContent = player.clues.length
-      ? player.clues.join(" · ")
-      : "No clues found yet. Search carefully.";
-
-    const scores = $("#scoreList");
-    scores.replaceChildren();
-    for (let i = 1; i <= 3; i++) {
-      const chip = document.createElement("span");
-      chip.className = "score-chip";
-      chip.textContent = player.levelScores[i] === undefined
-        ? `Chapter ${i}: —`
-        : `Chapter ${i}: ${player.levelScores[i]} pts`;
-      scores.appendChild(chip);
+    $("#evidenceList").textContent=player.clues.length ? player.clues.join(" · ") : "No clues found yet.";
+    const list=$("#scoreList"); list.replaceChildren();
+    for(let i=1;i<=3;i++){
+      const chip=document.createElement("span"); chip.className="chip";
+      chip.textContent=player.scores[i]===undefined?`Chapter ${i}: —`:`Chapter ${i}: ${player.scores[i]} pts`;
+      list.appendChild(chip);
     }
+    renderDiary();
   }
 
-  function visitNode(id) {
-    player.node = id;
-    const scene = scenes[id];
-    if (!scene) return;
+  function renderDiary() {
+    const box=$("#diaryPages"); box.replaceChildren();
+    diary.forEach((page,i)=>{
+      const pageEl=document.createElement("article");
+      pageEl.className="diary-page"+(player.unlockedDiary.includes(i)?"":" locked");
+      pageEl.textContent=player.unlockedDiary.includes(i)?page.text:`Diary page ${i+1} · Locked`;
+      box.appendChild(pageEl);
+    });
+  }
 
-    if (!player.visited.includes(id)) {
-      player.visited.push(id);
-      player.points += 5;
-      player.currentLevelPoints += 5;
-      player.unlockedLevel = Math.max(player.unlockedLevel, scene.chapter);
+  function visit(id) {
+    const s=scenes[id]; if(!s)return;
+    player.node=id;
+
+    if(!player.visited.includes(id)){
+      player.visited.push(id); player.points+=5; player.chapterPoints+=5;
+      player.unlocked=Math.max(player.unlocked,s.chapter);
     }
 
-    $("#scene").style.setProperty("--scene1", scene.chapter === 1 ? "#373b55" : scene.chapter === 2 ? "#293849" : "#463752");
-    $("#scene").style.setProperty("--scene2", scene.chapter === 1 ? "#131927" : scene.chapter === 2 ? "#101b29" : "#1c1325");
-    $("#chapterName").textContent = scene.chapterName;
-    $("#sceneTitle").textContent = scene.title;
-    $("#sceneText").textContent = (player.lastFeedback ? player.lastFeedback + "\n\n" : "") + scene.text;
-    player.lastFeedback = "";
+    $("#scene").style.setProperty("--c1",s.chapter===1?"#373b55":s.chapter===2?"#293849":"#463752");
+    $("#scene").style.setProperty("--c2",s.chapter===1?"#131927":s.chapter===2?"#101b29":"#1c1325");
+    $("#chapterName").textContent=s.name;
+    $("#sceneTitle").textContent=s.title;
+    $("#sceneText").textContent=(player.feedback?player.feedback+"\n\n":"")+s.text;
+    player.feedback="";
 
-    const clueBanner = $("#clueBanner");
-    if (scene.clue && !player.clues.includes(scene.clue)) {
-      player.clues.push(scene.clue);
-      player.points += 15;
-      player.currentLevelPoints += 15;
-      player.gems += 1;
-      clueBanner.textContent = "Clue discovered · +15 points · +1 gem: " + scene.clue;
-      clueBanner.style.display = "block";
-      toast("Clue found! +15 points and +1 gem");
+    const clue=$("#clueBanner");
+    if(s.clue&&!player.clues.includes(s.clue)){
+      player.clues.push(s.clue); player.points+=15; player.chapterPoints+=15; player.gems++;
+      clue.textContent="Clue found · +15 points · +1 gem: "+s.clue;
+      clue.style.display="block"; toast("Clue found! +15 points and +1 gem");
+      if(s.clue.includes("code for page 2")) unlockDiary(1,true);
+      if(s.clue.includes("Voss family name")) unlockDiary(2,true);
+      if(s.clue.includes("number of chimes")) unlockDiary(0,true);
+    } else clue.style.display="none";
+
+    const choices=$("#choices"); choices.replaceChildren();
+
+    if(s.ending){
+      player.complete=true; recordScore(s.chapter);
+      const message=document.createElement("p"); message.className="note";
+      message.textContent="Mystery complete. Your score, gems, and diary pages are saved in this browser.";
+      choices.appendChild(message);
+
+      const replay=document.createElement("button"); replay.className="gold"; replay.textContent="Start a new mystery";
+      replay.addEventListener("click",newStory); choices.appendChild(replay);
+
+      const exit=document.createElement("button"); exit.className="soft"; exit.textContent="Save and exit";
+      exit.addEventListener("click",exitGame); choices.appendChild(exit);
     } else {
-      clueBanner.style.display = "none";
-    }
-
-    const choices = $("#choices");
-    choices.replaceChildren();
-
-    if (scene.ending) {
-      player.completed = true;
-      recordLevelScore(scene.chapter);
-      const endNote = document.createElement("p");
-      endNote.className = "note";
-      endNote.textContent = "Mystery complete! Your score and gems are saved in this browser.";
-      choices.appendChild(endNote);
-
-      const replay = document.createElement("button");
-      replay.className = "gold";
-      replay.textContent = "Play the mystery again";
-      replay.addEventListener("click", startNewStory);
-      choices.appendChild(replay);
-
-      const keep = document.createElement("button");
-      keep.className = "soft";
-      keep.textContent = "Keep my score and exit";
-      keep.addEventListener("click", exitGame);
-      choices.appendChild(keep);
-    } else {
-      scene.choices.forEach(choice => {
-        const button = document.createElement("button");
-        button.textContent = choice.label;
-        button.addEventListener("click", () => choose(choice, scene));
-        choices.appendChild(button);
+      s.choices.forEach(c=>{
+        const b=document.createElement("button"); b.textContent=c.label;
+        b.addEventListener("click",()=>choose(c,s)); choices.appendChild(b);
       });
     }
-
-    savePlayer();
+    save();
   }
 
-  function recordLevelScore(level) {
-    const old = player.levelScores[level] || 0;
-    player.levelScores[level] = Math.max(old, player.currentLevelPoints);
+  function recordScore(chapter) {
+    player.scores[chapter]=Math.max(player.scores[chapter]||0,player.chapterPoints);
   }
 
-  function choose(choice, fromScene) {
-    let reward = choice.points || 0;
-    if (choice.correct) {
-      reward += 25;
-      player.gems += 1;
-      toast("Correct answer! +50 points and +1 gem");
-    } else if (fromScene.question) {
-      toast("Answer recorded. Keep investigating.");
-    } else {
-      toast("+" + reward + " points");
+  function choose(c,from) {
+    let earned=c.points||0;
+    if(c.correct){ earned+=25; player.gems++; toast("Riddle solved! +"+earned+" points, +1 gem"); }
+    else toast("+"+earned+" points");
+    player.points+=earned; player.chapterPoints+=earned;
+    if(c.gems){player.gems+=c.gems;toast("Gem collected!");}
+    if(c.clue&&!player.clues.includes(c.clue)){
+      player.clues.push(c.clue); player.points+=15; player.chapterPoints+=15; player.gems++;
     }
-
-    player.points += reward;
-    player.currentLevelPoints += reward;
-
-    if (choice.gems) {
-      player.gems += choice.gems;
-      toast("You found " + choice.gems + " gem" + (choice.gems > 1 ? "s" : "") + "!");
+    const target=scenes[c.to];
+    if(target&&target.chapter>from.chapter){
+      recordScore(from.chapter); player.chapterPoints=0; player.unlocked=Math.max(player.unlocked,target.chapter);
     }
-
-    if (choice.clue && !player.clues.includes(choice.clue)) {
-      player.clues.push(choice.clue);
-      player.points += 15;
-      player.currentLevelPoints += 15;
-      player.gems += 1;
-    }
-
-    const target = scenes[choice.to];
-    if (target && target.chapter > fromScene.chapter) {
-      recordLevelScore(fromScene.chapter);
-      player.currentLevelPoints = 0;
-      player.unlockedLevel = Math.max(player.unlockedLevel, target.chapter);
-    }
-
-    player.lastFeedback = choice.feedback || "";
-    savePlayer();
-    visitNode(choice.to);
+    player.feedback=c.feedback||"";
+    save(); visit(c.to);
   }
 
-  function startNewStory() {
-    const name = player.name;
-    player = blankPlayer(name);
-    savePlayer();
-    $("#loginScreen").style.display = "none";
-    $("#game").style.display = "block";
-    visitNode("foyer");
+  function unlockDiary(index,showToast) {
+    if(!player.unlockedDiary.includes(index)){
+      player.unlockedDiary.push(index); save();
+      if(showToast) toast("You found a diary passcode clue!");
+    }
+  }
+
+  $("#unlockDiary").addEventListener("click",()=>{
+    const typed=$("#diaryCode").value.trim().toUpperCase();
+    $("#diaryCode").value="";
+    const index=diary.findIndex(p=>p.code===typed);
+    if(index<0){toast("That code does not open a page.");return;}
+    if(!player.unlockedDiary.includes(index)){
+      player.unlockedDiary.push(index);
+      player.points+=10;
+      toast("Diary page unlocked! +10 points");
+      save();
+    } else toast("That diary page is already open.");
+    renderDiary();
+  });
+
+  $("#diaryCode").addEventListener("keydown",e=>{
+    if(e.key==="Enter")$("#unlockDiary").click();
+  });
+
+  function begin() {
+    const typed=$("#username").value.trim();
+    if(!player.name&&!typed){alert("Choose a player name first.");$("#username").focus();return;}
+    if(typed&&typed!==player.name){player=fresh(typed);}
+    $("#loginScreen").style.display="none";
+    $("#game").style.display="block";
+    visit(player.node||"foyer");
   }
 
   function exitGame() {
-    savePlayer();
-    $("#game").style.display = "none";
-    $("#loginScreen").style.display = "grid";
-    const saved = $("#savedProfile");
-    saved.hidden = false;
-    saved.textContent = `${player.name}: ${player.points} points · ${player.gems} gems · ${player.clues.length} clues collected. Your progress is saved here.`;
-    $("#playButton").textContent = "Continue mystery";
+    save(); $("#game").style.display="none"; $("#loginScreen").style.display="grid";
+    $("#savedProfile").hidden=false;
+    $("#savedProfile").textContent=`${player.name}: ${player.points} points · ${player.gems} gems · ${player.clues.length} clues · ${player.unlockedDiary.length}/3 diary pages open.`;
+    $("#playButton").textContent=player.complete?"Play again":"Continue mystery";
   }
 
-  $("#playButton").addEventListener("click", () => {
-    const typedName = $("#username").value.trim();
-    if (!player.name && !typedName) {
-      alert("Choose a player name first.");
-      $("#username").focus();
-      return;
-    }
-
-    if (typedName && !player.name) player.name = typedName;
-    if (typedName && player.name && typedName !== player.name) {
-      player = blankPlayer(typedName);
-    }
-
-    $("#loginScreen").style.display = "none";
-    $("#game").style.display = "block";
-
-    if (player.completed) {
-      player.lastFeedback = "Welcome back, " + player.name + ". Your last mystery is complete. Start another hunt when you are ready.";
-      visitNode(player.node);
-    } else {
-      visitNode(player.node || "foyer");
-    }
-  });
-
-  $("#saveExit").addEventListener("click", exitGame);
-
-  if (player.name) {
-    $("#username").value = player.name;
-    $("#playButton").textContent = player.completed ? "Play again" : "Continue mystery";
-    $("#savedProfile").hidden = false;
-    $("#savedProfile").textContent = `${player.name}: ${player.points} points · ${player.gems} gems · ${player.clues.length} clues collected.`;
+  function newStory() {
+    const name=player.name, totalPoints=player.points, totalGems=player.gems;
+    const scores=player.scores, unlockedDiary=player.unlockedDiary;
+    player=fresh(name);
+    player.points=totalPoints; player.gems=totalGems; player.scores=scores; player.unlockedDiary=unlockedDiary;
+    save(); visit("foyer");
   }
+
+  $("#playButton").addEventListener("click",begin);
+  $("#saveExit").addEventListener("click",exitGame);
+
+  if(player.name){
+    $("#username").value=player.name;
+    $("#playButton").textContent=player.complete?"Play again":"Continue mystery";
+    $("#savedProfile").hidden=false;
+    $("#savedProfile").textContent=`${player.name}: ${player.points} points · ${player.gems} gems · ${player.clues.length} clues · ${player.unlockedDiary.length}/3 diary pages open.`;
+  }
+  updateStats();
 })();
 </script>
 </body>
